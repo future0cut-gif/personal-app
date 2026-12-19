@@ -796,8 +796,11 @@ async function driveBackup(){if(!gOk())return;const body=JSON.stringify({v:1,at:
 async function readBackup(){const id=await findBackup();if(!id)return null;try{return await (await gfetch(`${DAPI}/${encodeURIComponent(id)}?alt=media&supportsAllDrives=true`)).json()}catch(e){return null}}
 const hasData=()=>COLS.some(c=>S[c].length);
 function applyData(d){COLS.forEach(c=>S[c]=Array.isArray(d[c])?d[c]:[]);saveLocal();render()}
+function mergeData(d,remoteNewer){let added=0;COLS.forEach(c=>{const R=Array.isArray(d[c])?d[c]:[];const idx=new Map(S[c].map((x,i)=>[x.id,i]));
+  R.forEach(x=>{if(!x||!x.id)return;if(!idx.has(x.id)){S[c].push(x);added++}else if(remoteNewer&&!(c==='ev'&&S[c][idx.get(x.id)].dirty))S[c][idx.get(x.id)]=x})});saveLocal();render();return added}
 async function syncFromDrive(){try{const b=await readBackup();const la=+ls('mono.at')||0;
- if(b&&b.data&&(!hasData()||(+b.at||0)>la)){applyData(b.data);lsSet('mono.at',+b.at||Date.now());toast('Adatok visszatöltve','A Drive-mentésből.')}else if(hasData())driveBackup()}catch(e){}}
+ if(b&&b.data){const added=mergeData(b.data,(+b.at||0)>la);if(added)toast('Adatok összefésülve',added+' tétel jött a Drive-mentésből, a meglévők megmaradtak.')}
+ if(hasData())driveBackup()}catch(e){}}
 function exportFile(){const blob=new Blob([JSON.stringify({v:1,at:Date.now(),data:S},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-app-mentes-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 function importFile(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const d=j.data||j;if(!COLS.some(c=>Array.isArray(d[c])))throw 0;applyData(d);scheduleBackup();closeSheet();toast('Visszatöltve','A mentett adatok betöltődtek.')}catch(e){toast('Hibás fájl','Ez nem az app mentésfájlja.')}};r.readAsText(f)}
 
@@ -966,7 +969,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
   case 'settings':openSheet('set');break;
   case 'gconn':connectDrive();break;
   case 'gsave':{const v=val('g_cid');if(!/\.apps\.googleusercontent\.com$/.test(v)){toast('Hibás kulcs','A kulcs így végződik: .apps.googleusercontent.com');return}lsSet('mono.gcid',v);closeSheet();connectDrive();break}
-  case 'grestore':if(arm(a,'gr')){armed=null;readBackup().then(b=>{if(b&&b.data){applyData(b.data);lsSet('mono.at',+b.at||Date.now());closeSheet();toast('Visszatöltve','A Drive-mentés betöltődött.')}else toast('Nincs mentés','A Drive-on még nincs mentés.')})}break;
+  case 'grestore':if(arm(a,'gr')){armed=null;readBackup().then(b=>{if(b&&b.data){mergeData(b.data,true);scheduleBackup();lsSet('mono.at',+b.at||Date.now());closeSheet();toast('Visszatöltve','A Drive-mentés betöltődött.')}else toast('Nincs mentés','A Drive-on még nincs mentés.')})}break;
   case 'exp':exportFile();break;
   case 'imp':$('#impf').click();break;
   case 'media':openMedia(id);break;
