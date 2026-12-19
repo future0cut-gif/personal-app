@@ -269,6 +269,26 @@ nav button{font-size:10px}
 .subs{gap:18px}
 .sync{font-size:11px;color:var(--dim);text-align:center;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+ .app{max-width:1180px;margin:0 0 0 248px;padding:34px 44px 60px}
+ nav{left:18px;top:18px;bottom:18px;transform:none;width:212px;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 12px;border-radius:26px}
+ nav::before{content:"Personal";display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding:2px 14px 18px}
+ nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:14px;min-height:0;border-radius:14px}
+ nav button .ic{width:20px;height:20px}
+ .view.on{display:block;columns:2;column-gap:22px}
+ .view>*{break-inside:avoid}
+ .view>.sh{break-after:avoid}
+ .view>.top,.view>.hero,.view>.t,.view>.subs,.view>.seg,.view>.mcard,.view>.note,.view>.full{column-span:all}
+ .view>.card,.view>.goal,.view>.mini{margin-bottom:18px;width:100%}
+ .hero{padding:46px 0 26px}
+ .fab{right:44px;bottom:36px;left:auto}
+ .sheet{left:50%;top:50%;bottom:auto;width:520px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px;transform:translate(-50%,-44%) scale(.97);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+ .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+ .sync{column-span:all}
+}
+@media (min-width:1500px){.view.on{columns:3}}
 </style>
 </head>
 <body>
