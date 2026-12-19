@@ -628,9 +628,10 @@ function schedH(){const td=today();const m=byDay(td,addDays(td,180));const days=
 function notifH(){const perm=('Notification' in window)?Notification.permission:'na';if(perm==='granted')return '';
  return `<div class="card notif"><span class="av">${I(P.bell)}</span><span class="mid"><b>Értesítések</b>${perm==='default'?'Engedélyezd, hogy jelezzek az emlékeztetőknél.':'Nyitott appnál jelzek; telefonos emlékeztetőhöz mentsd az eseményt a telefon naptárába.'}</span>${perm==='default'?`<button class="btn g s" data-act="perm">Engedély</button>`:''}</div>`}
 function vCal(){const td=today();
- const overdue=S.ev.filter(e=>!e.done&&e.type==='task'&&e.date<td);
- const doneL=S.ev.filter(e=>e.done).sort((a,b)=>a.date<b.date?1:-1).slice(0,8);
- const allOpen=S.ev.filter(e=>!e.done&&e.date>=td).sort((a,b)=>PRIORD[a.pri]-PRIORD[b.pri]||(a.date+(a.time||'99')<b.date+(b.time||'99')?-1:1));
+ const mine=S.ev.filter(e=>!String(e.id).startsWith('g_')||e.type==='task');
+ const overdue=mine.filter(e=>!e.done&&e.type==='task'&&e.date<td);
+ const doneL=mine.filter(e=>e.done).sort((a,b)=>a.date<b.date?1:-1).slice(0,8);
+ const allOpen=mine.filter(e=>!e.done&&e.date>=td).sort((a,b)=>PRIORD[a.pri]-PRIORD[b.pri]||(a.date+(a.time||'99')<b.date+(b.time||'99')?-1:1));
  const TK=()=>Object.keys(PRI).map(k=>{const L=allOpen.filter(e=>e.pri===k);return L.length?`<div class="sh"><h2 style="display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:${PRI[k][1]}"></i>${PRI[k][0]}</h2><span>${L.length} db</span></div><div class="card" style="padding:4px 16px">${L.map(e=>evRow(e,1)).join('')}</div>`:''}).join('')
   +(overdue.length?`<div class="sh"><h2>Lejárt feladatok</h2><span>${overdue.length} db</span></div><div class="card" style="padding:4px 16px">${overdue.map(e=>evRow(e,1)).join('')}</div>`:'')
   +(doneL.length?`<div class="sh"><h2>Kész</h2><span>legutóbbiak</span></div><div class="card" style="padding:4px 16px">${doneL.map(e=>evRow(e,1)).join('')}</div>`:'')
