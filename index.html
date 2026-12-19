@@ -22,7 +22,7 @@
 --chromeBar:linear-gradient(90deg,#5d6068,#d9dbe0 55%,#ffffff 80%,#a9acb3)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+body{margin:0;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:0;text-rendering:optimizeLegibility;font-feature-settings:'kern' 1}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 svg{display:block}
@@ -37,7 +37,7 @@ svg{display:block}
 .hi{font-size:15px;color:var(--mut)}
 .dt{font-size:13px;color:var(--dim)}
 .clock{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.02)}
-h1.t{font-size:34px;font-weight:300;letter-spacing:-.03em;line-height:1.05;margin:10px 0 18px}
+h1.t{font-size:34px;font-weight:300;letter-spacing:-.015em;line-height:1.05;margin:10px 0 18px}
 h2{font-size:15px;font-weight:500;margin:0;color:var(--ink)}
 .sh{display:flex;justify-content:space-between;align-items:baseline;margin:28px 2px 12px}
 .sh span{font-size:13px;color:var(--dim)}
@@ -47,7 +47,7 @@ h2{font-size:15px;font-weight:500;margin:0;color:var(--ink)}
 /* hero */
 .hero{text-align:center;padding:34px 0 8px;position:relative}
 .ring{position:absolute;left:50%;top:6px;width:290px;height:290px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(255,255,255,.05);box-shadow:0 0 0 28px rgba(255,255,255,.012),0 0 0 56px rgba(255,255,255,.008);pointer-events:none}
-.bal{font-size:clamp(44px,13vw,60px);font-weight:200;letter-spacing:-.045em;line-height:1;margin:14px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bal{font-size:clamp(44px,13vw,60px);font-weight:300;letter-spacing:-.02em;line-height:1;margin:14px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bal small{font-size:.38em;font-weight:300;letter-spacing:0;margin-left:6px;-webkit-text-fill-color:var(--mut)}
 .proj{font-size:13px;color:var(--mut);margin:14px 0 0}
 .proj b{color:var(--ink);font-weight:500}
@@ -56,7 +56,7 @@ h2{font-size:15px;font-weight:500;margin:0;color:var(--ink)}
 .duo .k{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
 .duo .k i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2)}
 .duo .k .ic{width:13px;height:13px}
-.duo b{display:block;font-size:20px;font-weight:400;margin-top:10px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo b{display:block;font-size:20px;font-weight:400;margin-top:10px;letter-spacing:-.005em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* list rows */
 .list{display:flex;flex-direction:column}
 .row{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}
@@ -86,7 +86,7 @@ h2{font-size:15px;font-weight:500;margin:0;color:var(--ink)}
 /* charts */
 .chart{margin-top:14px}
 .chart text{font-size:10.5px;fill:var(--dim);font-family:inherit}
-.big{font-size:32px;font-weight:300;letter-spacing:-.035em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.big{font-size:32px;font-weight:300;letter-spacing:-.015em;margin:4px 0 0;font-variant-numeric:tabular-nums}
 .delta{font-size:13px;color:var(--mut)}
 .delta.up{color:var(--ice)}
 .donut{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
@@ -108,7 +108,7 @@ h2{font-size:15px;font-weight:500;margin:0;color:var(--ink)}
 .ex{padding:15px;border-radius:18px;text-align:left;width:100%}
 .ex .m{font-size:11px;color:var(--dim)}
 .ex b{display:block;font-weight:500;font-size:14.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ex .kg{font-size:26px;font-weight:300;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.ex .kg{font-size:26px;font-weight:300;letter-spacing:-.01em;margin-top:8px;font-variant-numeric:tabular-nums}
 .ex .kg small{font-size:13px;color:var(--mut);margin-left:3px}
 .ex .delta{font-size:12px}
 /* calendar */
@@ -159,13 +159,13 @@ nav button.on{color:var(--ink);background:rgba(255,255,255,.06)}
 .sheet{position:fixed;left:50%;bottom:0;width:min(480px,100%);transform:translate(-50%,105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:31;background:linear-gradient(180deg,#17171b,#0d0d0f);border:1px solid var(--line2);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 22px);max-height:92dvh;overflow-y:auto;box-shadow:0 -20px 60px rgba(0,0,0,.8)}
 .sheet.on{transform:translate(-50%,0)}
 .grab{width:38px;height:4px;border-radius:9px;background:var(--line2);margin:0 auto 14px}
-.sheet h3{font-size:22px;font-weight:400;letter-spacing:-.02em;margin:0 0 18px}
+.sheet h3{font-size:22px;font-weight:400;letter-spacing:-.01em;margin:0 0 18px}
 .f{margin-bottom:14px}
 .f>label{display:block;font-size:12px;color:var(--mut);margin:0 0 7px 2px}
 .in{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-size:16px;outline:none;transition:.2s}
 .in:focus{border-color:rgba(255,255,255,.35)}
 textarea.in{min-height:76px;resize:vertical}
-.in.huge{font-size:34px;font-weight:300;letter-spacing:-.03em;text-align:center;min-height:70px;font-variant-numeric:tabular-nums}
+.in.huge{font-size:34px;font-weight:300;letter-spacing:-.01em;text-align:center;min-height:70px;font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cats button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:14px;border:1px solid var(--line);font-size:11px;color:var(--mut);min-height:64px}
@@ -270,6 +270,12 @@ nav button{font-size:10px}
 .sync{font-size:11px;color:var(--dim);text-align:center;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+.gbar{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;margin-bottom:14px}
+.gbar .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim)}
+.gbar .mid b{color:var(--ink);font-size:14px;font-weight:500}
+.gbar .mid span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gdot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}.gdot.on{background:#b9d4ff;box-shadow:0 0 0 4px rgba(185,212,255,.12)}
 /* ---------- desktop ---------- */
 @media (min-width:900px){
  .app{max-width:1180px;margin:0 0 0 248px;padding:34px 44px 60px}
@@ -280,7 +286,7 @@ nav button{font-size:10px}
  .view.on{display:block;columns:2;column-gap:22px}
  .view>*{break-inside:avoid}
  .view>.sh{break-after:avoid}
- .view>.top,.view>.hero,.view>.t,.view>.subs,.view>.seg,.view>.mcard,.view>.note,.view>.full{column-span:all}
+ .view>.top,.view>.hero,.view>.t,.view>.subs,.view>.seg,.view>.mcard,.view>.note,.view>.full,.view>.gbar{column-span:all}
  .view>.card,.view>.goal,.view>.mini{margin-bottom:18px;width:100%}
  .hero{padding:46px 0 26px}
  .fab{right:44px;bottom:36px;left:auto}
@@ -571,9 +577,9 @@ function vCal(){const td=today();
   +(!allOpen.length&&!overdue.length&&!doneL.length?`<p class="empty">Nincs nyitott teendő. A + gombbal adhatsz hozzá.</p>`:'');
  const n=overdue.length+allOpen.length;
  const body=sub.cal==='day'?dayH():sub.cal==='sched'?schedH():sub.cal==='tasks'?TK():monthH();
- return header()+`<h1 class="t">Naptár</h1>`+subsH('cal',[['month','Hónap'],['day','Nap'],['sched','Ütemterv'],['tasks',`Teendők${n?' · '+n:''}`]])+body+`<p class="note">Minden időpont budapesti idő szerint (${esc(nowHM())}).</p>`}
+ return header()+`<h1 class="t">Naptár</h1>`+subsH('cal',[['month','Hónap'],['day','Nap'],['sched','Ütemterv'],['tasks',`Teendők${n?' · '+n:''}`]])+calBar()+body+`<p class="note">Minden időpont budapesti idő szerint (${esc(nowHM())}).</p>`}
 function calDay(ds,view){calSel=ds;calY=+ds.slice(0,4);calM=+ds.slice(5,7)-1;if(view)sub.cal=view;calScroll=true;render()}
-function evRow(e,showDate){return `<div class="ev ${e.done?'done':''}"><span class="tm">${showDate?esc(dRel(e.date)):(e.time?esc(e.time):'Egész nap')}</span><span class="pr" style="background:${PRI[e.pri][1]}"></span><button class="mid" data-act="evopen" data-id="${esc(e.id)}" style="text-align:left"><b>${esc(e.title)}</b><span>${e.type==='task'?'Feladat':'Esemény'} · ${PRI[e.pri][0]}${showDate&&e.time?' · '+esc(e.time):''}${e.rem!=='none'?' · '+I(P.bell,'ic" style="width:12px;height:12px;display:inline;vertical-align:-1px'):''}</span></button><button class="ck ${e.done?'on':''}" data-act="evdone" data-id="${esc(e.id)}" aria-label="Kész">${I(P.check)}</button></div>`}
+function evRow(e,showDate){return `<div class="ev ${e.done?'done':''}"><span class="tm">${showDate?esc(dRel(e.date)):(e.time?esc(e.time):'Egész nap')}</span><span class="pr" style="background:${PRI[e.pri][1]}"></span><button class="mid" data-act="evopen" data-id="${esc(e.id)}" style="text-align:left"><b>${esc(e.title)}</b><span>${e.type==='task'?'Feladat':'Esemény'} · ${PRI[e.pri]?PRI[e.pri][0]:''}${e.gid?' · Google':''}${showDate&&e.time?' · '+esc(e.time):''}${e.rem!=='none'?' · '+I(P.bell,'ic" style="width:12px;height:12px;display:inline;vertical-align:-1px'):''}</span></button><button class="ck ${e.done?'on':''}" data-act="evdone" data-id="${esc(e.id)}" aria-label="Kész">${I(P.check)}</button></div>`}
 
 /* ---------- personal / drive ---------- */
 const FOLDERS=[['1E4SngDKDt8Untmcj5oMmt-Uw4PQHufds','Op Personal Brand'],['114O-lIMoO5ppeZbFXrE4zkrTiCvppwnP','Photo'],['1MNite1esdr39i3x9frgJRXow1-3cW2WZ','Work']];
@@ -582,15 +588,69 @@ const DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googlea
 let media=[],mState='init',mErr='',upl=null,upTarget=FOLDERS[0][0];const thumbs={},fulls={},tLoading={};
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let gTok=null,gExp=0,persisted=false;
-const gcid=()=>ls('mono.gcid')||'';
+const DEF_CID='__CID__';const gcid=()=>ls('mono.gcid')||(DEF_CID.indexOf('__')<0?DEF_CID:'');
 const gOk=()=>!!gTok&&Date.now()<gExp;
 const whenStr=t=>new Date(t).toLocaleString('hu-HU',{timeZone:TZ,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function syncLine(msg){const sy=$('#sync');if(!sy)return;const bk=+ls('mono.bkdone');sy.textContent=msg||('Mentve ezen a telefonon'+(bk?' · Drive-mentés: '+whenStr(bk):gcid()?' · Drive-mentéshez csatlakozz a Personal fülön':''))}
-function gConnect(){return new Promise((ok,no)=>{const id=gcid();if(!id)return no(new Error('Előbb add meg a Google kulcsot a Beállításokban.'));
+function gAuth(scope,hintKey,flagKey){return new Promise((ok,no)=>{const id=gcid();if(!id)return no(new Error('Hiányzik a Google kulcs.'));
  if(!(window.google&&google.accounts&&google.accounts.oauth2))return no(new Error('A Google belépés még töltődik, próbáld újra pár másodperc múlva.'));
- try{google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive',
-  callback:r=>{if(r.error)return no(new Error(r.error_description||r.error));gTok=r.access_token;gExp=Date.now()+((+r.expires_in||3600)-90)*1000;ok()},
-  error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'A belépés megszakadt.':'A belépési ablak nem nyílt meg.'))}).requestAccessToken({prompt:ls('mono.gok')?'':'consent'})}catch(e){no(e)}})}
+ const hint=ls(hintKey)||'';
+ try{google.accounts.oauth2.initTokenClient({client_id:id,scope,hint:hint||undefined,
+  callback:r=>{if(r.error)return no(new Error(r.error_description||r.error));
+   if(!google.accounts.oauth2.hasGrantedAllScopes(r,scope))return no(new Error('Nem adtál hozzáférést. Próbáld újra, és engedélyezd a hozzáférést.'));
+   ok({t:r.access_token,e:Date.now()+((+r.expires_in||3600)-90)*1000})},
+  error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'A belépés megszakadt.':'A belépési ablak nem nyílt meg. Engedélyezd a felugró ablakokat.'))}).requestAccessToken({prompt:ls(flagKey)?'':'select_account consent'})}catch(e){no(e)}})}
+async function gConnect(){const r=await gAuth('https://www.googleapis.com/auth/drive','mono.dhint','mono.gok');gTok=r.t;gExp=r.e;
+ try{const u=await (await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+gTok}})).json();if(u&&u.user&&u.user.emailAddress)lsSet('mono.dhint',u.user.emailAddress)}catch(e){}}
+/* ---------- google calendar (two-way) ---------- */
+const CAPI='https://www.googleapis.com/calendar/v3/calendars/primary/events';
+let cTok=null,cExp=0,cSyncing=false,cErr='',cT=null;
+const cOk=()=>!!cTok&&Date.now()<cExp;
+const rpCal=()=>{if(tab==='cal'||tab==='home')render();if(sheetSpec&&sheetSpec.kind==='set')openSheet('set')};
+async function connectCal(){try{const r=await gAuth('https://www.googleapis.com/auth/calendar.events','mono.chint','mono.cok');cTok=r.t;cExp=r.e;lsSet('mono.cok',1);
+ toast('Google Naptár összekötve','Az eseményeid szinkronizálódnak.');await calSync()}
+ catch(e){toast('Nem sikerült összekötni',e.message||String(e));rpCal()}}
+async function cfetch(url,opt={}){if(!cOk()){cTok=null;throw new Error('A Naptár-kapcsolat lejárt, csatlakozz újra.')}
+ const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',...(opt.headers||{}),Authorization:'Bearer '+cTok}});
+ if(r.status===401){cTok=null;throw new Error('A Naptár-kapcsolat lejárt, csatlakozz újra.')}
+ if(r.status===404||r.status===410)return null;
+ if(!r.ok){let t='';try{t=(await r.json()).error.message}catch(e){}throw new Error('Naptár hiba: '+(t||r.status))}
+ return r.status===204?null:r.json()}
+const cRange=()=>[addDays(today(),-60),addDays(today(),400)];
+function gToLocal(g,o){const s=g.start||{},en=g.end||{};let date,time='',end='';
+ if(s.date){date=s.date}else{const st=bp(new Date(s.dateTime)),et=bp(new Date(en.dateTime||s.dateTime));date=`${st.year}-${st.month}-${st.day}`;time=`${st.hour}:${st.minute}`;end=`${et.year}-${et.month}-${et.day}`===date?`${et.hour}:${et.minute}`:''}
+ return{...(o||{}),id:o?o.id:'g_'+g.id,gid:g.id,gup:g.updated||'',title:g.summary||'(nincs cím)',type:o?o.type:'event',date,time,end,
+  pri:o&&o.pri?o.pri:'mid',rem:o&&o.rem?o.rem:'none',note:g.description||'',done:o?!!o.done:false,at:o?o.at:Date.now(),dirty:false}}
+function localToG(e){const b={summary:e.title,description:e.note||''};
+ if(e.time){b.start={dateTime:`${e.date}T${e.time}:00`,timeZone:TZ};b.end={dateTime:`${e.date}T${evEnd(e)}:00`,timeZone:TZ}}
+ else{b.start={date:e.date};b.end={date:addDays(e.date,1)}}return b}
+function schedCal(){clearTimeout(cT);cT=setTimeout(calSync,1200)}
+function queueGDel(gid){let d=[];try{d=JSON.parse(ls('mono.gdel')||'[]')}catch(e){}if(!d.includes(gid))d.push(gid);lsSet('mono.gdel',JSON.stringify(d))}
+async function calSync(){if(!cOk()||cSyncing)return;cSyncing=true;cErr='';rpCal();
+ try{let dels=[];try{dels=JSON.parse(ls('mono.gdel')||'[]')}catch(e){}
+  for(const gid of [...dels]){await cfetch(`${CAPI}/${encodeURIComponent(gid)}`,{method:'DELETE'});dels=dels.filter(x=>x!==gid);lsSet('mono.gdel',JSON.stringify(dels))}
+  for(const e of S.ev.filter(x=>!x.gid||x.dirty)){if(!e.title||!/^\d{4}-\d\d-\d\d$/.test(e.date||''))continue;
+   const body=JSON.stringify(localToG(e));
+   let g=e.gid?await cfetch(`${CAPI}/${encodeURIComponent(e.gid)}`,{method:'PATCH',body}):null;
+   if(!g)g=await cfetch(CAPI,{method:'POST',body});
+   const cur=S.ev.find(x=>x.id===e.id);if(cur&&g){cur.gid=g.id;cur.gup=g.updated||'';cur.dirty=false}}
+  saveLocal();
+  const [a,b]=cRange();const tMin=bpToDate(a,'00:00').toISOString(),tMax=bpToDate(b,'23:59').toISOString();
+  let items=[],pt='',cal='';
+  do{const j=await cfetch(`${CAPI}?singleEvents=true&orderBy=startTime&maxResults=2500&timeMin=${encodeURIComponent(tMin)}&timeMax=${encodeURIComponent(tMax)}${pt?'&pageToken='+encodeURIComponent(pt):''}`);
+   if(!j)break;cal=cal||j.summary||'';items=items.concat(j.items||[]);pt=j.nextPageToken||''}while(pt);
+  if(/@/.test(cal))lsSet('mono.chint',cal);
+  const seenG=new Set();
+  items.forEach(g=>{if(g.status==='cancelled'||!g.start)return;seenG.add(g.id);const o=S.ev.find(x=>x.gid===g.id);if(o&&(o.dirty||o.gup===g.updated))return;const n=gToLocal(g,o);if(o)Object.assign(o,n);else S.ev.push(n)});
+  S.ev=S.ev.filter(e=>!e.gid||e.dirty||seenG.has(e.gid)||e.date<a||e.date>b);
+  saveLocal();lsSet('mono.csync',Date.now())}
+ catch(e){cErr=e.message||String(e)}
+ finally{cSyncing=false;rpCal()}}
+function calBar(){if(!gcid())return'';const t=+ls('mono.csync');
+ if(cOk())return `<div class="card gbar"><span class="gdot on"></span><span class="mid"><b>Google Naptár</b><span>${cSyncing?'Szinkronizálás…':cErr?esc(cErr):'Szinkronizálva'+(t?' · '+esc(whenStr(t)):'')}</span></span><button class="btn g s" data-act="calsync">Frissítés</button></div>`;
+ return `<div class="card gbar"><span class="gdot"></span><span class="mid"><b>Google Naptár</b><span>${ls('mono.cok')?'A kapcsolat lejárt'+(t?' · utolsó szinkron: '+esc(whenStr(t)):''):'Nincs összekötve'}</span></span><button class="btn p s" data-act="calconn">${ls('mono.cok')?'Újracsatlakozás':'Összekötés'}</button></div>`}
+setInterval(()=>{if(cOk())calSync()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cOk())calSync()});
 async function connectDrive(){try{await gConnect();lsSet('mono.gok',1);toast('Drive csatlakoztatva','Képek, videók és automatikus mentés aktív.');await syncFromDrive();loadMedia()}
  catch(e){toast('Nem sikerült csatlakozni',e.message||String(e));mState=gcid()?'off':'noid';rp()}}
 async function gfetch(url,opt={}){if(!gOk()){mState=gcid()?'off':'noid';rp();throw new Error('A Drive-kapcsolat lejárt, csatlakozz újra.')}
@@ -683,6 +743,9 @@ const SH={
  set(){const bk=+ls('mono.bkdone');return `<h3>Beállítások</h3>
   <div class="card" style="margin-bottom:12px"><p class="lbl">Adatmentés</p><p style="margin:6px 0 2px;font-weight:500">Minden automatikusan mentődik ezen a telefonon</p><span class="delta">${persisted?'Tartós tárolás bekapcsolva · ':''}${bk?'Utolsó Drive-mentés: '+esc(whenStr(bk)):gOk()?'Drive-mentés hamarosan':'Drive-mentés: csatlakozz a Drive-hoz'}</span></div>
   <div class="two"><button class="btn g" data-act="exp">${I(P.dl)}Mentés fájlba</button><button class="btn g" data-act="imp">${I(P.upl)}Visszatöltés</button></div>
+  <div class="sh"><h2>Google Naptár</h2><span>${cOk()?'Csatlakoztatva':'Nincs csatlakoztatva'}</span></div>
+  <button class="btn g" style="width:100%;margin-bottom:6px" data-act="calconn">${cOk()?'Szinkronizálás most':ls('mono.cok')?'Google Naptár újracsatlakozása':'Google Naptár összekötése'}</button>
+  <p class="note" style="margin:0 0 14px">Az appban felvett események bekerülnek a Google Naptáradba, a Google-ben lévők pedig itt is látszanak.</p>
   <div class="sh"><h2>Google Drive</h2><span>${gOk()?'Csatlakoztatva':'Nincs csatlakoztatva'}</span></div>
   <div class="f"><label for="g_cid">Google kulcs (OAuth Client ID)</label><input class="in" id="g_cid" value="${esc(gcid())}" placeholder="….apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   <div class="acts" style="margin-top:6px"><button class="btn p" data-act="gsave">${gOk()?'Újracsatlakozás':'Mentés és csatlakozás'}</button></div>
@@ -766,8 +829,10 @@ document.addEventListener('click',ev=>{const t=ev.target;
   case 'exdel':if(arm(a,'ex'+id)){armed=null;S.lg.filter(l=>l.ex===id).forEach(l=>del('lg',l.id));del('ex',id);closeSheet()}break;
   case 'evopen':openSheet('ev',id);break;
   case 'evdone':{const e=S.ev.find(x=>x.id===id);if(e)put('ev',{...e,done:!e.done});break}
-  case 'evsave':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Adj címet az eseménynek.');return}put('ev',e);calSel=e.date;calY=+e.date.slice(0,4);calM=+e.date.slice(5,7)-1;closeSheet();render();break}
-  case 'evdel':if(arm(a,'ev'+id)){armed=null;del('ev',id);closeSheet()}break;
+  case 'evsave':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Adj címet az eseménynek.');return}e.dirty=true;put('ev',e);schedCal();calSel=e.date;calY=+e.date.slice(0,4);calM=+e.date.slice(5,7)-1;closeSheet();render();break}
+  case 'evdel':if(arm(a,'ev'+id)){armed=null;const ge=S.ev.find(x=>x.id===id);if(ge&&ge.gid){queueGDel(ge.gid);schedCal()}del('ev',id);closeSheet()}break;
+  case 'calconn':if(cOk())calSync();else connectCal();break;
+  case 'calsync':calSync();break;
   case 'ics':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Előbb adj címet.');return}saveIcs(e);break}
   case 'gl':openSheet('gl',id);break;
   case 'glnew':openSheet('gl');break;
