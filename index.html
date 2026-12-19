@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Personal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Personal">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<meta name="theme-color" content="#070708">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070708;--s1:#0e0e10;--s2:#151518;--s3:#1c1c20;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f3f3f4;--mut:#8d8e95;--dim:#5a5b62;--ice:#b9d4ff;--r:22px;
+--chrome:linear-gradient(180deg,#ffffff 0%,#dfe1e5 38%,#8a8e96 52%,#c9ccd2 70%,#f4f5f7 100%);
+--chromeBar:linear-gradient(90deg,#5d6068,#d9dbe0 55%,#ffffff 80%,#a9acb3)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+svg{display:block}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 112px);position:relative}
+.app::before{content:"";position:fixed;inset:-20% -40% auto;height:70vh;background:radial-gradient(ellipse at 50% 0%,rgba(205,215,235,.10),transparent 62%);pointer-events:none;z-index:0}
+.view{display:none;position:relative;z-index:1;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.top p{margin:0}
+.hi{font-size:15px;color:var(--mut)}
+.dt{font-size:13px;color:var(--dim)}
+.clock{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.02)}
+h1.t{font-size:34px;font-weight:300;letter-spacing:-.03em;line-height:1.05;margin:10px 0 18px}
+h2{font-size:15px;font-weight:500;margin:0;color:var(--ink)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:28px 2px 12px}
+.sh span{font-size:13px;color:var(--dim)}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(180deg,#131316 0%,#0b0b0d 100%);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -24px rgba(0,0,0,.9);padding:18px}
+.lbl{font-size:12px;color:var(--mut);margin:0;letter-spacing:.01em}
+/* hero */
+.hero{text-align:center;padding:34px 0 8px;position:relative}
+.ring{position:absolute;left:50%;top:6px;width:290px;height:290px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(255,255,255,.05);box-shadow:0 0 0 28px rgba(255,255,255,.012),0 0 0 56px rgba(255,255,255,.008);pointer-events:none}
+.bal{font-size:clamp(44px,13vw,60px);font-weight:200;letter-spacing:-.045em;line-height:1;margin:14px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bal small{font-size:.38em;font-weight:300;letter-spacing:0;margin-left:6px;-webkit-text-fill-color:var(--mut)}
+.proj{font-size:13px;color:var(--mut);margin:14px 0 0}
+.proj b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:30px;text-align:left}
+.duo .card{padding:15px 16px;border-radius:18px}
+.duo .k{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.duo .k i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2)}
+.duo .k .ic{width:13px;height:13px}
+.duo b{display:block;font-size:20px;font-weight:400;margin-top:10px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* list rows */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.av{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#232328,#111113);border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.av .ic{width:19px;height:19px;color:#e7e8eb}
+.row .mid{flex:1}
+.row .mid b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mid span{font-size:13px;color:var(--mut)}
+.amt{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;text-align:right}
+.amt.inc{color:var(--ice)}
+.amt small{display:block;font-size:11px;color:var(--dim)}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);margin-left:6px;vertical-align:1px}
+.empty{color:var(--dim);font-size:14px;text-align:center;padding:26px 10px}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mini .card{padding:16px;border-radius:18px;text-align:left;width:100%}
+.mini b{display:block;font-size:16px;font-weight:500;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span{font-size:12px;color:var(--mut)}
+/* segmented */
+.seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:3px;gap:2px}
+.seg button{flex:1;padding:9px 6px;border-radius:11px;font-size:13px;color:var(--mut);transition:.2s;min-height:38px;white-space:nowrap}
+.seg button.on{background:linear-gradient(180deg,#2a2a30,#1a1a1e);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 2px rgba(0,0,0,.6)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--mut);min-height:40px;background:rgba(255,255,255,.015)}
+.chip.on{color:#0a0a0b;background:var(--chrome);border-color:transparent;font-weight:500}
+/* charts */
+.chart{margin-top:14px}
+.chart text{font-size:10.5px;fill:var(--dim);font-family:inherit}
+.big{font-size:32px;font-weight:300;letter-spacing:-.035em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.delta{font-size:13px;color:var(--mut)}
+.delta.up{color:var(--ice)}
+.donut{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
+.dc{position:relative}
+.dc div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:11px;color:var(--mut);line-height:1.25}
+.dc div b{display:block;font-size:15px;color:var(--ink);font-weight:500}
+.leg{display:flex;flex-direction:column;gap:9px}
+.leg p{margin:0;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.leg i{width:8px;height:8px;border-radius:50%}
+.leg span{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;flex-direction:column;gap:13px;margin-top:14px}
+.bar p{margin:0 0 6px;display:flex;justify-content:space-between;font-size:13px}
+.bar p span{color:var(--mut)}
+.bar .tr{height:6px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:9px;background:var(--chromeBar)}
+.bar .tr i.neg{background:#4a4c52}
+/* exercise cards */
+.exg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ex{padding:15px;border-radius:18px;text-align:left;width:100%}
+.ex .m{font-size:11px;color:var(--dim)}
+.ex b{display:block;font-weight:500;font-size:14.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .kg{font-size:26px;font-weight:300;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.ex .kg small{font-size:13px;color:var(--mut);margin-left:3px}
+.ex .delta{font-size:12px}
+/* calendar */
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calh b{font-weight:500;text-transform:capitalize}
+.nb{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid7 .wd{font-size:11px;color:var(--dim);padding-bottom:6px}
+.day{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;position:relative}
+.day.o{color:var(--dim)}
+.day.td{box-shadow:inset 0 0 0 1px var(--line2)}
+.day.sel{background:var(--chrome);color:#09090a;font-weight:600}
+.dots{display:flex;gap:2px;height:4px}
+.dots i{width:4px;height:4px;border-radius:50%}
+.day.sel .dots i{background:#09090a!important}
+.ev{display:flex;gap:12px;align-items:stretch;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.ev:last-child{border-bottom:0}
+.ev .tm{width:46px;flex:none;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px}
+.ev .pr{width:3px;border-radius:3px;flex:none}
+.ev .mid{flex:1}
+.ev .mid b{display:block;font-weight:500;font-size:15px}
+.ev .mid span{font-size:12.5px;color:var(--mut)}
+.ev.done .mid b{text-decoration:line-through;color:var(--dim)}
+.ck{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;align-self:center}
+.ck .ic{width:14px;height:14px;opacity:0}
+.ck.on{background:var(--chrome);border-color:transparent;color:#000}
+.ck.on .ic{opacity:1}
+.note{font-size:12.5px;color:var(--dim);margin:12px 2px 0;line-height:1.45}
+.notif{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;margin-top:12px}
+.notif .mid{flex:1;font-size:13px;color:var(--mut)}
+.notif .mid b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;font-size:15px;font-weight:500}
+.btn.p{background:var(--chrome);color:#08080a;box-shadow:0 8px 24px -10px rgba(220,225,235,.45)}
+.btn.g{border:1px solid var(--line2);color:var(--ink)}
+.btn.s{min-height:36px;padding:0 12px;font-size:13px;border-radius:11px}
+.btn.d{color:#ff9a9a;border:1px solid rgba(255,140,140,.22)}
+/* nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(452px,calc(100% - 28px));display:flex;justify-content:space-around;padding:8px;border-radius:26px;background:rgba(18,18,21,.72);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 20px 40px -12px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;font-size:10.5px;color:var(--dim);border-radius:18px;min-height:50px;transition:.2s}
+nav button .ic{width:21px;height:21px}
+nav button.on{color:var(--ink);background:rgba(255,255,255,.06)}
+.fab{position:fixed;right:max(20px,calc(50% - 222px));bottom:calc(env(safe-area-inset-bottom) + 96px);width:56px;height:56px;border-radius:50%;background:var(--chrome);color:#08080a;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.95),0 0 0 6px rgba(7,7,8,.6),inset 0 1px 0 #fff;z-index:19;transition:transform .2s}
+.fab:active{transform:scale(.94)}
+.fab .ic{width:24px;height:24px;stroke-width:1.8}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(480px,100%);transform:translate(-50%,105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:31;background:linear-gradient(180deg,#17171b,#0d0d0f);border:1px solid var(--line2);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 22px);max-height:92dvh;overflow-y:auto;box-shadow:0 -20px 60px rgba(0,0,0,.8)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:38px;height:4px;border-radius:9px;background:var(--line2);margin:0 auto 14px}
+.sheet h3{font-size:22px;font-weight:400;letter-spacing:-.02em;margin:0 0 18px}
+.f{margin-bottom:14px}
+.f>label{display:block;font-size:12px;color:var(--mut);margin:0 0 7px 2px}
+.in{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-size:16px;outline:none;transition:.2s}
+.in:focus{border-color:rgba(255,255,255,.35)}
+textarea.in{min-height:76px;resize:vertical}
+.in.huge{font-size:34px;font-weight:300;letter-spacing:-.03em;text-align:center;min-height:70px;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:14px;border:1px solid var(--line);font-size:11px;color:var(--mut);min-height:64px}
+.cats button.on{border-color:rgba(255,255,255,.45);color:var(--ink);background:rgba(255,255,255,.05)}
+.acts{display:flex;gap:10px;margin-top:20px}
+.acts .btn{flex:1}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sug button{font-size:12.5px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);min-height:32px}
+:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-150%);width:min(440px,calc(100% - 28px));padding:14px 16px;border-radius:18px;background:rgba(24,24,28,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line2);z-index:50;transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;gap:12px;align-items:center;font-size:14px}
+.toast.on{transform:translate(-50%,0)}
+.toast b{display:block;font-weight:500}
+.toast span{color:var(--mut);font-size:13px}
+/* sub sections */
+.subs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:-4px 0 18px;overflow-x:auto;scrollbar-width:none}
+.subs::-webkit-scrollbar{display:none}
+.subs button{flex:none;padding:10px 0 12px;font-size:14.5px;color:var(--dim);position:relative;min-height:44px}
+.subs button.on{color:var(--ink)}
+.subs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--chrome)}
+/* goals */
+.goal{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:20px;width:100%;text-align:left}
+.goal+.goal{margin-top:10px}
+.gr{position:relative;width:64px;height:64px}
+.gr span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.goal b{display:block;font-weight:500;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goal .gm{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.goal .gs{font-size:12px;color:var(--dim);margin-top:3px}
+.goal .gs.ok{color:var(--ice)}
+.gtot{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+/* personal */
+.drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:26px 18px;border-radius:22px;border:1px dashed rgba(255,255,255,.2);background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.05),transparent 70%);width:100%}
+.drop .av{width:54px;height:54px;border-radius:18px}
+.drop b{font-weight:500;font-size:16px}
+.drop span{font-size:13px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:14px;border-radius:18px;overflow:hidden}
+.tile{aspect-ratio:1;background:linear-gradient(160deg,#1b1b1f,#0e0e10);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--dim)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.tile img.ld{opacity:1}
+.tile .vb{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:99px}
+.tile .vb .ic{width:11px;height:11px}
+.tile .nm{position:absolute;inset:auto 6px 6px;font-size:10.5px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;width:100%;max-width:240px}
+.prog i{display:block;height:100%;background:var(--chromeBar);transition:width .3s}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 80px)}
+.lb.on{display:flex}
+#lbc{display:flex;max-width:100%;max-height:100%;justify-content:center}
+.lb img,.lb video{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.lb .x{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.lb a{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 22px);color:var(--ink);font-size:14px;border:1px solid var(--line2);padding:10px 16px;border-radius:99px;text-decoration:none}
+nav button{font-size:10px}
+/* google-style calendar */
+.mcard{padding:14px 0 0;overflow:hidden}
+.mcard .calh{padding:0 12px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.mgrid .wd{font-size:11px;color:var(--dim);text-align:center;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.mc{min-height:84px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 2px 5px;display:flex;flex-direction:column;align-items:stretch;gap:2px;overflow:hidden;transition:background .15s}
+.mc:nth-child(7n){border-right:0}
+.mc:active,.mc.sel{background:rgba(255,255,255,.045)}
+.mc .mn{align-self:center;font-size:12.5px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums;margin-bottom:1px}
+.mc.td .mn{background:var(--chrome);color:#060607;font-weight:600}
+.mc.o .mn{color:var(--dim)}
+.ce{display:block;font-size:10px;line-height:1.35;padding:1px 3px;border-radius:4px;background:color-mix(in srgb,var(--c) 20%,transparent);border-left:2px solid var(--c);color:var(--ink);white-space:nowrap;overflow:hidden;text-align:left}
+.ce.d{opacity:.4;text-decoration:line-through}
+.more{font-size:10px;color:var(--mut);padding-left:3px;text-align:left}
+.dtop{position:sticky;top:0;z-index:5;margin:0 -18px;padding:calc(env(safe-area-inset-top) + 10px) 18px 2px;background:rgba(7,7,8,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.wk{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr)) 34px;align-items:center;gap:1px;margin-bottom:10px}
+.wk .nb{width:34px;height:34px;border-radius:10px}
+.wd2{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:11px;color:var(--dim)}
+.wd2 b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.wd2.td,.wd2.td b{color:var(--ice)}
+.wd2.sel b{background:var(--chrome);color:#060607;font-weight:600}
+.wd2 i{width:4px;height:4px;border-radius:50%;background:var(--mut)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 8px;min-height:36px}
+.dh b{font-weight:500;font-size:17px}
+.dh span{font-size:13px;color:var(--dim)}
+.ad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0 10px 52px;position:relative}
+.ad>span{position:absolute;left:0;top:10px;font-size:10px;color:var(--dim);width:48px;line-height:1.1}
+.ad button{font-size:12.5px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 22%,#111114);border-left:3px solid var(--c);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad button.dn{opacity:.45;text-decoration:line-through}
+.tl{position:relative;margin-top:14px;touch-action:pan-y}
+.hr{position:absolute;left:0;right:0;height:60px;display:block;text-align:left;border-radius:0}
+.hr::before{content:"";position:absolute;left:50px;right:0;top:0;border-top:1px solid var(--line)}
+.hr:active{background:linear-gradient(90deg,transparent 50px,rgba(255,255,255,.04) 50px)}
+.hr span{position:absolute;left:0;top:-8px;width:44px;text-align:right;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.evb{position:absolute;z-index:1;border-radius:8px;padding:4px 7px;text-align:left;line-height:1.25;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#141417),color-mix(in srgb,var(--c) 16%,#0d0d0f));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:3px solid var(--c);box-shadow:0 6px 14px -8px #000}
+.evb b{display:block;font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evb span{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden}
+.evb.dn{opacity:.45}.evb.dn b{text-decoration:line-through}
+.now{position:absolute;left:46px;right:0;height:2px;background:var(--ice);z-index:2;pointer-events:none;box-shadow:0 0 10px rgba(185,212,255,.6)}
+.now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--ice)}
+.smh{font-size:13px;color:var(--mut);margin:22px 2px 4px;text-transform:capitalize}
+.sd{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sdd{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);padding-top:2px;align-self:start}
+.sdd b{font-size:22px;font-weight:300;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.sd.td .sdd,.sd.td .sdd b{color:var(--ice)}
+.sde{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;margin-bottom:6px;background:color-mix(in srgb,var(--c) 18%,#111114);border-left:3px solid var(--c)}
+.sde:last-child{margin-bottom:0}
+.sde b{display:block;font-weight:500;font-size:14px}
+.sde span{font-size:12px;color:var(--mut)}
+.sde.dn{opacity:.45}.sde.dn b{text-decoration:line-through}
+.subs{gap:18px}
+.sync{font-size:11px;color:var(--dim);text-align:center;margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-fin"></section>
+  <section class="view" id="v-gym"></section>
+  <section class="view" id="v-cal"></section>
+  <section class="view" id="v-per"></section>
+  <p class="sync" id="sync">Mentve ezen a telefonon</p>
+</div>
+
+<button class="fab" id="fab" aria-label="Új hozzáadása"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav id="nav">
+  <button class="on" data-tab="home"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8l4 4-4 4-4-4z"/></svg>Áttekintés</button>
+  <button data-tab="fin"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h.01"/></svg>Pénzügyek</button>
+  <button data-tab="gym"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Edzés</button>
+  <button data-tab="cal"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Naptár</button>
+  <button data-tab="per"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9h.01"/></svg>Personal</button>
+</nav>
+<input type="file" id="picker" accept="image/*,video/*" multiple hidden>
+<input type="file" id="impf" accept="application/json,.json" hidden>
+<div class="lb" id="lb"></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const TZ='Europe/Budapest';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const nf=new Intl.NumberFormat('hu-HU',{maximumFractionDigits:0});
+const money=n=>(n<0?'−':'')+nf.format(Math.abs(Math.round(n)))+' Ft';
+const smoney=n=>(n>0?'+':n<0?'−':'')+nf.format(Math.abs(Math.round(n)))+' Ft';
+const compact=n=>{const a=Math.abs(n),s=n<0?'−':'';if(a>=1e6)return s+(a/1e6).toFixed(a>=1e7?0:1).replace('.',',')+' M';if(a>=1e3)return s+Math.round(a/1e3)+' e';return s+Math.round(a)};
+const kgf=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const I=(d,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const P={
+ home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+ food:'M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5a2 2 0 0 1-2 2M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4 3.5 4',
+ car:'M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v5h-3v-2H6v2H3zM7 13h.01M17 13h.01',
+ fun:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
+ bag:'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+ health:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+ bills:'M13 3L5 13h6l-1 8 8-10h-6z',
+ subs:'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 0 0-9 3M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2 2a5 5 0 0 0 9-3',
+ other:'M5 12h.01M12 12h.01M19 12h.01',
+ salary:'M3 8h18v11H3zM8 8V5h8v3M3 13h18',
+ biz:'M3 17l6-6 4 4 8-8M15 7h6v6',
+ invest:'M12 3v9h9A9 9 0 1 1 12 3zM15 3.5A9 9 0 0 1 20.5 9H15z',
+ gift:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-4-5-1.5S10 7 12 7zm0 0c1-3 5-4 5-1.5S14 7 12 7z',
+ up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',
+ check:'M5 12.5l4.5 4.5L19 7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+ bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',
+ dl:'M12 4v11M7 10l5 5 5-5M5 20h14',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+ save:'M5 11a7 6 0 0 1 13-2h2v4l-2 1v3h-3v-2H9v2H6v-3a6 6 0 0 1-1-3zM15 10h.01',
+ target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',
+ play:'M8 5v14l11-7z',cog:'M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4',img:'M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9h.01',upl:'M12 16V4M7 9l5-5 5 5M5 20h14',x:'M6 6l12 12M18 6L6 18',
+ dumb:'M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11',cal:'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4'
+};
+const CATS={
+ out:[['home','Lakhatás'],['food','Étel'],['car','Közlekedés'],['bills','Rezsi'],['subs','Előfizetés'],['bag','Vásárlás'],['fun','Szórakozás'],['health','Egészség'],['gift','Ajándék'],['save','Megtakarítás'],['other','Egyéb']],
+ in:[['salary','Fizetés'],['biz','Vállalkozás'],['invest','Befektetés'],['gift','Ajándék'],['other','Egyéb']]
+};
+const catName=(t,k)=>(CATS[t].find(c=>c[0]===k)||['','Egyéb'])[1];
+const MUS=['Mell','Hát','Váll','Bicepsz','Tricepsz','Alkar','Has','Comb (elülső)','Combhajlító','Farizom','Vádli'];
+const SUG={'Mell':['Fekvenyomás','Ferde pados nyomás','Tárogatás','Tolódzkodás'],'Hát':['Húzódzkodás','Lehúzás','Evezés rúddal','Felhúzás'],'Váll':['Vállból nyomás','Oldalemelés','Arnold nyomás','Face pull'],'Bicepsz':['Rúddal bicepsz','Kalapács','Scott pad','Koncentrált'],'Tricepsz':['Letolás','Francia nyomás','Szűknyomás','Lórúgás'],'Alkar':['Csuklóhajlítás','Farmer séta'],'Has':['Lábemelés','Cable crunch','Plank'],'Comb (elülső)':['Guggolás','Lábtolás','Lábnyújtás','Kitörés'],'Combhajlító':['Román felhúzás','Lábhajlítás'],'Farizom':['Hip thrust','Bolgár guggolás'],'Vádli':['Állva vádli','Ülve vádli']};
+const PRI={low:['Alacsony','#55585e'],mid:['Közepes','#9a9da4'],high:['Magas','#eceef1'],urg:['Sürgős','#b9d4ff']};
+const PRIORD={urg:0,high:1,mid:2,low:3};
+const REM=[['none','Nincs'],['0','Időpontban'],['10','10 perccel előtte'],['30','30 perccel előtte'],['60','1 órával előtte'],['1440','1 nappal előtte']];
+const SHADES=['#f4f4f5','#c9ccd1','#9ea1a8','#7a7d84','#5d6066','#45484d','#b9d4ff','#8fa9cf','#33363a','#2a2c30'];
+
+/* Budapest time */
+const fmtParts=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function bp(d=new Date()){const o={};fmtParts.formatToParts(d).forEach(x=>o[x.type]=x.value);return o}
+const today=()=>{const o=bp();return `${o.year}-${o.month}-${o.day}`};
+const nowHM=()=>{const o=bp();return `${o.hour}:${o.minute}`};
+function bpToDate(ds,ts){const [y,m,d]=ds.split('-').map(Number),[h,mi]=(ts||'00:00').split(':').map(Number);const want=Date.UTC(y,m-1,d,h,mi);let g=want;for(let i=0;i<2;i++){const o=bp(new Date(g));const got=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute);g+=want-got}return new Date(g)}
+const dn=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const dsFromDn=n=>new Date(n*864e5).toISOString().slice(0,10);
+const addDays=(s,k)=>dsFromDn(dn(s)+k);
+const dShort=s=>new Date(dn(s)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',month:'short',day:'numeric'});
+const dLong=s=>new Date(dn(s)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',month:'long',day:'numeric',weekday:'long'});
+const dRel=s=>{const k=dn(s)-dn(today());return k===0?'Ma':k===1?'Holnap':k===-1?'Tegnap':dShort(s)};
+
+/* ---------- store ---------- */
+const COLS=['tx','ex','lg','ev','gl'];
+const S={tx:[],ex:[],lg:[],ev:[],gl:[]};
+
+try{const j=JSON.parse(localStorage.getItem('mono.v1')||'{}');COLS.forEach(c=>{if(Array.isArray(j[c]))S[c]=j[c]})}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('mono.v1',JSON.stringify(S))}catch(e){}};
+function remote(){scheduleBackup()}
+function put(c,o){const i=S[c].findIndex(x=>x.id===o.id);if(i>=0)S[c][i]=o;else S[c].push(o);saveLocal();remote('set',c,o);render()}
+function del(c,id){S[c]=S[c].filter(x=>x.id!==id);saveLocal();remote('del',c,id);render()}
+
+/* ---------- state ---------- */
+let tab='home',finRange=30,finFilter='all',gymMus='all',calSel=today(),calY=+today().slice(0,4),calM=+today().slice(5,7)-1,sheetSpec=null;
+const sub={fin:'ov',gym:'prog',cal:'month',per:'all'};
+const subsH=(k,opts)=>`<div class="subs" data-sub="${k}">${opts.map(([v,l])=>`<button data-v="${v}" class="${sub[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
+/* goals */
+function goalInfo(g){const pct=g.target>0?Math.min(100,g.saved/g.target*100):0,left=Math.max(0,g.target-g.saved);let per=null,months=null;
+ if(g.deadline&&left>0){months=Math.max(1,(dn(g.deadline)-dn(today()))/30.44);per=left/months}return{pct,left,per,months}}
+function ringSVG(p,s=64){const r=s/2-4,c=2*Math.PI*r;return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" style="transform:rotate(-90deg)"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#8a8e96"/><stop offset="1" stop-color="#e9ebee"/></linearGradient></defs><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="4"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#e6e8ec" stroke-width="4" stroke-linecap="round" stroke-dasharray="${Math.max(.01,p/100*c)} ${c}"/></svg>`}
+function goalCard(g){const i=goalInfo(g);const done=i.left<=0;
+ return `<button class="card goal" data-act="gl" data-id="${esc(g.id)}"><div class="gr">${ringSVG(i.pct)}<span>${Math.floor(i.pct)}%</span></div><div><b>${esc(g.name)}</b><div class="gm">${nf.format(g.saved)} / ${nf.format(g.target)} Ft</div>
+ <div class="gs ${done?'ok':''}">${done?'Elérted a célt':i.per?`Még ${money(i.left)} · havi ${money(i.per)} kell ${esc(dShort(g.deadline))}-ig`:`Még ${money(i.left)}`}</div></div></button>`}
+function goalsBlock(limit){const gs=S.gl.slice().sort((a,b)=>goalInfo(b).pct-goalInfo(a).pct);const ts=gs.reduce((s,g)=>s+g.target,0),sv=gs.reduce((s,g)=>s+Math.min(g.saved,g.target),0);
+ if(!gs.length)return `<button class="card goal" data-act="glnew" style="grid-template-columns:auto minmax(0,1fr)"><span class="av">${I(P.target)}</span><div><b>Első cél létrehozása</b><div class="gm">pl. tartalék, autó, utazás</div></div></button>`;
+ return (limit?'':`<div class="card" style="margin-bottom:12px"><div class="gtot"><div><p class="lbl">Összes cél</p><p class="big chrome">${ts?Math.round(sv/ts*100):0}%</p></div><span class="delta">${money(sv)} / ${money(ts)}</span></div><div class="bar"><div class="tr"><i style="width:${ts?sv/ts*100:0}%"></i></div></div></div>`)+gs.slice(0,limit||99).map(goalCard).join('')}
+const W=()=>Math.min(window.innerWidth,480)-36-38;
+
+/* ---------- charts ---------- */
+function lineSVG(pts,w,h,o={}){
+ if(pts.length<2)return `<svg width="${w}" height="${h}"><text x="${w/2}" y="${h/2}" text-anchor="middle">${esc(o.empty||'Még kevés adat a grafikonhoz')}</text></svg>`;
+ const pd={l:8,r:9,t:16,b:20};
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+ let x0=Math.min(...xs),x1=Math.max(...xs);if(x1===x0)x1=x0+1;
+ let y0=Math.min(...ys),y1=Math.max(...ys);if(y1===y0){y1+=1;y0-=1}const yp=(y1-y0)*.14;y0-=yp;y1+=yp;
+ const X=x=>pd.l+(x-x0)/(x1-x0)*(w-pd.l-pd.r),Y=y=>pd.t+(1-(y-y0)/(y1-y0))*(h-pd.t-pd.b);
+ const k=pts.findIndex(p=>p.f);const past=k<0?pts:pts.slice(0,Math.max(k,1));const fut=k<0?[]:pts.slice(Math.max(k-1,0));
+ const path=a=>a.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)).join('');
+ const id=o.id||'g';const last=past[past.length-1];
+ const grid=[.25,.5,.75].map(t=>`<line x1="0" x2="${w}" y1="${(pd.t+t*(h-pd.t-pd.b)).toFixed(1)}" y2="${(pd.t+t*(h-pd.t-pd.b)).toFixed(1)}" stroke="rgba(255,255,255,.05)"/>`).join('');
+ const area=past.length>1?`<path d="${path(past)}L${X(last.x).toFixed(1)} ${h-pd.b}L${X(past[0].x).toFixed(1)} ${h-pd.b}Z" fill="url(#a${id})"/>`:'';
+ const mk=fut.length?`<line x1="${X(last.x)}" x2="${X(last.x)}" y1="${pd.t-6}" y2="${h-pd.b}" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 4"/><text x="${Math.min(X(last.x)+5,w-20)}" y="${pd.t-4}">ma</text>`:'';
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>
+ <linearGradient id="a${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe3ea" stop-opacity=".22"/><stop offset="1" stop-color="#dfe3ea" stop-opacity="0"/></linearGradient>
+ <linearGradient id="l${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c7078"/><stop offset=".6" stop-color="#e4e6ea"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+ ${grid}${area}<path d="${path(past)}" fill="none" stroke="url(#l${id})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ ${fut.length>1?`<path d="${path(fut)}" fill="none" stroke="#b9d4ff" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/>`:''}
+ ${mk}<circle cx="${X(last.x)}" cy="${Y(last.y)}" r="7" fill="#fff" fill-opacity=".12"/><circle cx="${X(last.x)}" cy="${Y(last.y)}" r="3.5" fill="#fff"/>
+ ${o.pts?past.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="2.2" fill="#0b0b0d" stroke="#cfd2d8" stroke-width="1.2"/>`).join(''):''}
+ <text x="0" y="${h-4}">${esc(o.xl?o.xl(x0):'')}</text><text x="${w}" y="${h-4}" text-anchor="end">${esc(o.xl?o.xl(x1):'')}</text>
+ <text x="0" y="10">${esc(o.yl?o.yl(Math.max(...ys)):'')}</text></svg>`}
+function spark(vals,w=120,h=34){if(vals.length<2)return `<svg width="${w}" height="${h}"><line x1="0" x2="${w}" y1="${h-4}" y2="${h-4}" stroke="rgba(255,255,255,.08)"/></svg>`;
+ const a=Math.min(...vals),b=Math.max(...vals)||1,r=(b-a)||1;const p=vals.map((v,i)=>(i?'L':'M')+(i/(vals.length-1)*(w-4)+2).toFixed(1)+' '+(h-4-(v-a)/r*(h-10)).toFixed(1)).join('');
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${p}" fill="none" stroke="#d8dbe0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function donutSVG(parts,size=132){const tot=parts.reduce((s,p)=>s+p.v,0);const r=size/2-9,c=2*Math.PI*r;let off=0;
+ if(!tot)return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="12"/></svg>`;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="12"/>${parts.map((p,i)=>{const L=p.v/tot*c,g=parts.length>1?2:0;const s=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${SHADES[i%SHADES.length]}" stroke-width="12" stroke-dasharray="${Math.max(L-g,0.5)} ${c}" stroke-dashoffset="${-off}"/>`;off+=L;return s}).join('')}</svg>`}
+
+/* ---------- finance calc ---------- */
+const sgn=t=>t.type==='in'?t.amt:-t.amt;
+const balance=()=>S.tx.filter(t=>t.st==='done').reduce((s,t)=>s+sgn(t),0);
+const projected=()=>S.tx.reduce((s,t)=>s+sgn(t),0);
+function monthSum(type,st='done'){const m=today().slice(0,7);return S.tx.filter(t=>t.type===type&&t.st===st&&t.date.slice(0,7)===m).reduce((s,t)=>s+t.amt,0)}
+function balSeries(range){const td=today(),start=addDays(td,-range);const done=S.tx.filter(t=>t.st==='done').sort((a,b)=>a.date<b.date?-1:1);
+ let b=done.filter(t=>t.date<start).reduce((s,t)=>s+sgn(t),0);const pts=[{x:dn(start),y:b}];
+ const byDay={};done.filter(t=>t.date>=start&&t.date<=td).forEach(t=>byDay[t.date]=(byDay[t.date]||0)+sgn(t));
+ Object.keys(byDay).sort().forEach(d=>{b+=byDay[d];pts.push({x:dn(d),y:b})});
+ done.filter(t=>t.date>td).forEach(t=>b+=sgn(t));
+ pts.push({x:dn(td),y:b});
+ const plan=S.tx.filter(t=>t.st==='plan').sort((a,b)=>a.date<b.date?-1:1);const lim=addDays(td,Math.max(14,Math.round(range/2)));
+ let pb=b;const fd={};plan.forEach(t=>{const d=t.date<td?td:t.date;if(d<=lim)fd[d]=(fd[d]||0)+sgn(t)});
+ Object.keys(fd).sort().forEach(d=>{pb+=fd[d];pts.push({x:dn(d)+(d===td?.3:0),y:pb,f:1})});
+ return pts}
+
+/* ---------- gym calc ---------- */
+const logsOf=id=>S.lg.filter(l=>l.ex===id).sort((a,b)=>a.date===b.date?a.at-b.at:(a.date<b.date?-1:1));
+function exStat(e){const L=logsOf(e.id);if(!L.length)return{L,first:0,last:0,pct:0,best:0};const first=L[0].kg,last=L[L.length-1].kg;return{L,first,last,best:Math.max(...L.map(l=>l.kg)),pct:first>0?(last-first)/first*100:0}}
+function strengthSeries(){const dates=[...new Set(S.lg.map(l=>l.date))].sort();const best={},first={};const pts=[];
+ const byDate={};S.lg.forEach(l=>(byDate[l.date]=byDate[l.date]||[]).push(l));
+ dates.forEach(d=>{byDate[d].forEach(l=>{if(!(l.ex in first)&&l.kg>0)first[l.ex]=l.kg;if(l.ex in first)best[l.ex]=Math.max(best[l.ex]||0,l.kg)});
+  const ks=Object.keys(first).filter(k=>S.ex.some(e=>e.id===k));if(ks.length)pts.push({x:dn(d),y:ks.reduce((s,k)=>s+best[k]/first[k],0)/ks.length*100})});return pts}
+
+/* ---------- views ---------- */
+function greet(){const h=+bp().hour;return h<5?'Jó éjszakát':h<10?'Jó reggelt':h<18?'Szép napot':'Jó estét'}
+function header(){return `<header class="top"><div><p class="hi">${greet()}</p><p class="dt">${esc(dLong(today()))}</p></div><div style="display:flex;gap:8px;align-items:center"><div class="clock" data-clock>Budapest · ${nowHM()}</div><button class="nb" data-act="settings" aria-label="Beállítások">${I(P.cog)}</button></div></header>`}
+function txRow(t){const ic=I(P[t.cat]||P.other);return `<button class="row" data-act="tx" data-id="${esc(t.id)}"><span class="av">${ic}</span><span class="mid"><b>${esc(t.title||catName(t.type,t.cat))}</b><span>${esc(catName(t.type,t.cat))} · ${esc(dRel(t.date))}${t.st==='plan'?'<span class="pill">Tervezett</span>':''}</span></span><span class="amt ${t.type==='in'?'inc':''}">${t.type==='in'?'+':'−'}${nf.format(t.amt)}<small>Ft</small></span></button>`}
+
+function vHome(){const b=balance(),pj=projected(),inc=monthSum('in'),out=monthSum('out');
+ const recent=S.tx.filter(t=>t.type==='out'&&t.st==='done').sort((a,b)=>(b.date+b.at)>(a.date+a.at)?1:-1).slice(0,6);
+ const td=today();const nx=S.ev.filter(e=>!e.done&&(e.date>td||(e.date===td&&(!e.time||e.time>=nowHM())))).sort((a,b)=>(a.date+(a.time||'99'))<(b.date+(b.time||'99'))?-1:1)[0];
+ const ss=strengthSeries();const si=ss.length?ss[ss.length-1].y-100:null;
+ const urgent=S.ev.filter(e=>!e.done&&e.pri==='urg').length;
+ return header()+`<section class="hero"><div class="ring"></div><p class="lbl">Teljes egyenleg</p>
+ <h1 class="bal chrome">${b<0?'−':''}${nf.format(Math.abs(Math.round(b)))}<small>Ft</small></h1>
+ <p class="proj">Tervezett tételekkel: <b>${money(pj)}</b></p>
+ <div class="duo"><div class="card"><div class="k"><i>${I(P.up)}</i>Bevétel · e hónap</div><b>+${nf.format(inc)} Ft</b></div>
+ <div class="card"><div class="k"><i>${I(P.down)}</i>Kiadás · e hónap</div><b>−${nf.format(out)} Ft</b></div></div></section>
+ <div class="sh"><h2>Kiadások</h2><span>${recent.length?'Legutóbbiak':''}</span></div>
+ <div class="card" style="padding:4px 16px">${recent.length?`<div class="list">${recent.map(txRow).join('')}</div>`:`<p class="empty">Még nincs kiadás. A + gombbal adhatsz hozzá.</p>`}</div>
+ <div class="sh"><h2>Célok</h2><span>${S.gl.length?S.gl.length+' aktív':''}</span></div>${goalsBlock(2)}
+ <div class="sh"><h2>Röviden</h2></div>
+ <div class="mini"><button class="card" data-go="cal"><span>Következő ${urgent?`· ${urgent} sürgős`:''}</span><b>${nx?esc(nx.title):'Nincs esemény'}</b><span>${nx?esc(dRel(nx.date))+(nx.time?' · '+esc(nx.time):''):'Szabad a naptár'}</span></button>
+ <button class="card" data-go="gym"><span>Erő index</span><b class="${si>0?'chrome':''}">${si===null?'—':(si>=0?'+':'')+si.toFixed(1).replace('.',',')+' %'}</b><span>${S.ex.length} gyakorlat követve</span></button></div>`}
+
+function vFin(){const w=W();const pts=balSeries(finRange);const b=balance();const st=pts[0].y;const ch=b-st;
+ const m=today().slice(0,7);const mo=S.tx.filter(t=>t.type==='out'&&t.date.slice(0,7)===m);const byCat={};mo.forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amt);
+ const parts=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v}));const tot=parts.reduce((s,p)=>s+p.v,0);
+ let list=S.tx.slice();if(finFilter==='plan')list=list.filter(t=>t.st==='plan');if(finFilter==='done')list=list.filter(t=>t.st==='done');
+ list.sort((a,b)=>(b.date+b.at)>(a.date+a.at)?1:-1);
+ const groups={};list.forEach(t=>(groups[t.date]=groups[t.date]||[]).push(t));
+ const mName=new Date(dn(today())*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',month:'long'});
+ const up=S.tx.filter(t=>t.st==='plan').sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+ const OV=`<div class="seg" data-set="finRange">${[[7,'7 nap'],[30,'30 nap'],[90,'90 nap'],[365,'1 év']].map(([v,l])=>`<button data-v="${v}" class="${finRange==v?'on':''}">${l}</button>`).join('')}</div>
+ <div class="card" style="margin-top:12px"><p class="lbl">Egyenleg alakulása</p><p class="big chrome">${money(b)}</p>
+ <span class="delta ${ch>0?'up':''}">${smoney(ch)} az időszakban${S.tx.some(t=>t.st==='plan')?' · szaggatott: tervezett':''}</span>
+ <div class="chart">${lineSVG(pts,w,170,{id:'fin',xl:x=>dShort(dsFromDn(Math.floor(x))),yl:compact,empty:'Adj hozzá tételeket a grafikonhoz'})}</div></div>
+ <div class="card" style="margin-top:12px"><p class="lbl">Kiadások kategóriánként · ${esc(mName)}</p>
+ <div class="donut"><div class="dc">${donutSVG(parts)}<div><span><b>${compact(tot)}</b>Ft</span></div></div>
+ <div class="leg">${parts.length?parts.slice(0,6).map((p,i)=>`<p><i style="background:${SHADES[i%SHADES.length]}"></i><span>${esc(catName('out',p.k))}</span>${Math.round(p.v/tot*100)}%</p>`).join(''):'<p style="display:block;color:var(--dim)">Ebben a hónapban még nincs kiadás.</p>'}</div></div></div>
+ <div class="sh"><h2>Célok</h2><span>${S.gl.length?`<button data-sub-go="goals" style="color:var(--mut);font-size:13px">Mind →</button>`:''}</span></div>${goalsBlock(3)}
+ <div class="sh"><h2>Várható tételek</h2><span>${up.length?'Tervezett':''}</span></div>
+ <div class="card" style="padding:4px 16px">${up.length?`<div class="list">${up.map(txRow).join('')}</div>`:`<p class="empty">Nincs tervezett bevétel vagy kiadás.</p>`}</div>`;
+ const GO=goalsBlock(0)+(S.gl.length?`<p class="note">Koppints egy célra a befizetéshez vagy szerkesztéshez. A befizetés kiadásként levonódik az egyenlegből (Megtakarítás kategória).</p>`:'');
+ const TX=`<div class="seg" data-set="finFilter">${[['all','Mind'],['done','Megtörtént'],['plan','Tervezett']].map(([v,l])=>`<button data-v="${v}" class="${finFilter===v?'on':''}">${l}</button>`).join('')}</div>
+ ${Object.keys(groups).length?Object.keys(groups).sort().reverse().map(d=>`<div class="sh" style="margin:20px 2px 4px"><span style="color:var(--mut)">${esc(dRel(d)==='Ma'||dRel(d)==='Holnap'||dRel(d)==='Tegnap'?dRel(d)+' · '+dShort(d):dLong(d))}</span><span>${smoney(groups[d].reduce((s,t)=>s+sgn(t),0))}</span></div><div class="list">${groups[d].map(txRow).join('')}</div>`).join(''):`<p class="empty">Nincs megjeleníthető tétel.</p>`}`;
+ return header()+`<h1 class="t">Pénzügyek</h1>`+subsH('fin',[['ov','Áttekintés'],['tx','Tételek'],['goals','Célok']])+(sub.fin==='ov'?OV:sub.fin==='tx'?TX:GO)}
+
+function vGym(){const w=W();const ss=strengthSeries();const si=ss.length?ss[ss.length-1].y-100:0;
+ const musStats=MUS.map(m=>{const es=S.ex.filter(e=>e.mus===m).map(exStat).filter(s=>s.L.length);return{m,n:es.length,pct:es.length?es.reduce((s,x)=>s+x.pct,0)/es.length:null}}).filter(x=>x.pct!==null);
+ const mx=Math.max(10,...musStats.map(x=>Math.abs(x.pct)));
+ const used=MUS.filter(m=>S.ex.some(e=>e.mus===m));
+ const exs=S.ex.filter(e=>gymMus==='all'||e.mus===gymMus).map(e=>({e,s:exStat(e)})).sort((a,b)=>b.s.L.length-a.s.L.length);
+ const top=S.ex.map(e=>({e,s:exStat(e)})).filter(x=>x.s.L.length>1).sort((a,b)=>b.s.pct-a.s.pct).slice(0,3);
+ const PR=`<div class="card"><p class="lbl">Teljes fejlődés · erő index</p><p class="big chrome">${(si>=0?'+':'')+si.toFixed(1).replace('.',',')} %</p>
+ <span class="delta ${si>0?'up':''}">az első rögzített súlyokhoz képest, összes gyakorlat átlaga</span>
+ <div class="chart">${lineSVG(ss,w,150,{id:'gym',pts:1,xl:x=>dShort(dsFromDn(Math.floor(x))),yl:v=>'',empty:'Rögzíts súlyokat a fejlődési görbéhez'})}</div></div>
+ <div class="card" style="margin-top:12px"><p class="lbl">Fejlődés izomcsoportonként</p>
+ ${musStats.length?`<div class="bars">${musStats.sort((a,b)=>b.pct-a.pct).map(x=>`<div class="bar"><p>${esc(x.m)} <span>${x.pct>=0?'+':''}${x.pct.toFixed(1).replace('.',',')} %</span></p><div class="tr"><i class="${x.pct<0?'neg':''}" style="width:${Math.max(3,Math.abs(x.pct)/mx*100)}%"></i></div></div>`).join('')}</div>`:'<p class="empty" style="padding-bottom:6px">Itt látod majd, melyik izmod fejlődik a leggyorsabban.</p>'}</div>
+ ${top.length?`<div class="sh"><h2>Legjobb fejlődés</h2></div><div class="card" style="padding:4px 16px">${top.map(({e,s})=>`<button class="row" data-act="ex" data-id="${esc(e.id)}"><span class="av">${I(P.dumb)}</span><span class="mid"><b>${esc(e.name)}</b><span>${esc(e.mus)} · ${kgf(s.first)} → ${kgf(s.last)} kg</span></span><span class="amt inc">+${s.pct.toFixed(0)}%</span></button>`).join('')}</div>`:''}`;
+ const EX=`<div class="chips"><button class="chip ${gymMus==='all'?'on':''}" data-mus="all">Összes</button>${MUS.map(m=>`<button class="chip ${gymMus===m?'on':''}" data-mus="${esc(m)}">${esc(m)}${used.includes(m)?'':''}</button>`).join('')}</div>
+ ${exs.length?`<div class="exg" style="margin-top:10px">${exs.map(({e,s})=>`<button class="card ex" data-act="ex" data-id="${esc(e.id)}"><span class="m">${esc(e.mus)}</span><b>${esc(e.name)}</b><div class="kg">${s.L.length?kgf(s.last):'—'}<small>kg</small></div><span class="delta ${s.pct>0?'up':''}">${s.L.length>1?(s.pct>=0?'+':'')+kgf(s.last-s.first)+' kg':s.L.length?'első mérés':'nincs adat'}</span><div style="margin-top:8px">${spark(s.L.map(l=>l.kg),130,30)}</div></button>`).join('')}</div>`
+ :`<p class="empty">${gymMus==='all'?'Még nincs gyakorlat. A + gombbal adj hozzá egyet.':'Ehhez az izomhoz még nincs gyakorlat.'}</p>`}`;
+ return header()+`<h1 class="t">Edzés</h1>`+subsH('gym',[['prog','Fejlődés'],['ex',`Gyakorlatok · ${S.ex.length}`]])+(sub.gym==='prog'?PR:EX)}
+
+const HP=60;let calScroll=true;
+const mins=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return h*60+(m||0)};
+const hm=t=>{t=Math.max(0,Math.min(t,24*60-1));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const evEnd=e=>e.end&&mins(e.end)>mins(e.time)?e.end:hm(mins(e.time)+60);
+const WD=['H','K','Sze','Cs','P','Szo','V'];
+const wdName=ds=>new Date(dn(ds)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',weekday:'short'}).replace('.','');
+const byDay=()=>{const m={};S.ev.forEach(e=>(m[e.date]=m[e.date]||[]).push(e));for(const k in m)m[k].sort((a,b)=>(!a.time?-1:!b.time?1:a.time<b.time?-1:1));return m};
+function layoutDay(es){const items=es.map(e=>({e,s:mins(e.time),t:Math.max(mins(evEnd(e)),mins(e.time)+25)})).sort((a,b)=>a.s-b.s||b.t-a.t);
+ const out=[];let grp=[],gEnd=-1;
+ const flush=()=>{const cols=[];grp.forEach(it=>{let c=0;while(cols[c]>it.s)c++;cols[c]=it.t;it.c=c});grp.forEach(it=>{it.n=cols.length;out.push(it)});grp=[];gEnd=-1};
+ items.forEach(it=>{if(grp.length&&it.s>=gEnd)flush();grp.push(it);gEnd=Math.max(gEnd,it.t)});if(grp.length)flush();return out}
+function monthH(){const td=today();const first=new Date(Date.UTC(calY,calM,1));const lead=(first.getUTCDay()+6)%7;const dim=new Date(Date.UTC(calY,calM+1,0)).getUTCDate();
+ const startDn=dn(`${calY}-${String(calM+1).padStart(2,'0')}-01`)-lead;const cells=Math.ceil((lead+dim)/7)*7;const m=byDay();
+ let g='';for(let i=0;i<cells;i++){const ds=dsFromDn(startDn+i);const o=+ds.slice(5,7)-1!==calM;const es=m[ds]||[];
+  g+=`<button class="mc ${o?'o':''} ${ds===td?'td':''} ${ds===calSel?'sel':''}" data-day="${ds}" aria-label="${esc(dLong(ds))}"><span class="mn">${+ds.slice(8)}</span>${es.slice(0,2).map(e=>`<span class="ce ${e.done?'d':''}" style="--c:${PRI[e.pri][1]}">${esc(e.title)}</span>`).join('')}${es.length>2?`<span class="more">+${es.length-2}</span>`:''}</button>`}
+ const mLabel=first.toLocaleDateString('hu-HU',{timeZone:'UTC',year:'numeric',month:'long'});
+ const up=S.ev.filter(e=>!e.done&&(e.date>td||(e.date===td&&(!e.time||evEnd(e)>=nowHM())))).sort((a,b)=>(a.date+(a.time||'00'))<(b.date+(b.time||'00'))?-1:1).slice(0,3);
+ return `<div class="card mcard"><div class="calh"><button class="nb" data-mo="-1" aria-label="Előző hónap">${I(P.left)}</button><b>${esc(mLabel)}</b><button class="nb" data-mo="1" aria-label="Következő hónap">${I(P.right)}</button></div>
+ <div class="mgrid">${WD.map(d=>`<span class="wd">${d}</span>`).join('')}${g}</div></div>
+ <p class="note">Koppints egy napra a napi nézethez.</p>
+ ${up.length?`<div class="sh"><h2>Következő</h2></div><div class="card" style="padding:4px 16px">${up.map(e=>evRow(e,1)).join('')}</div>`:''}${notifH()}`}
+function dayH(){const td=today();const m=byDay();const es=m[calSel]||[];const allDay=es.filter(e=>!e.time),timed=es.filter(e=>e.time);
+ const ws=dn(calSel)-((new Date(dn(calSel)*864e5).getUTCDay()+6)%7);
+ const strip=Array.from({length:7},(_,i)=>{const ds=dsFromDn(ws+i);const n=(m[ds]||[]).filter(e=>!e.done).length;return `<button class="wd2 ${ds===calSel?'sel':''} ${ds===td?'td':''}" data-day="${ds}">${WD[i]}<b>${+ds.slice(8)}</b><i style="opacity:${n?1:0}"></i></button>`}).join('');
+ const lay=layoutDay(timed);
+ const hours=Array.from({length:24},(_,h)=>`<button class="hr" data-slot="${h}" style="top:${h*HP}px" aria-label="Új esemény ${h}:00-kor"><span>${h?String(h).padStart(2,'0')+':00':''}</span></button>`).join('');
+ const blocks=lay.map(it=>{const e=it.e,h=Math.max((it.t-it.s)/60*HP-2,22);return `<button class="evb ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" style="--c:${PRI[e.pri][1]};top:${it.s/60*HP+1}px;height:${h}px;left:calc(52px + (100% - 54px) * ${it.c} / ${it.n});width:calc((100% - 54px) / ${it.n} - 3px)"><b>${esc(e.title)}</b>${h>34?`<span>${esc(e.time)}–${esc(evEnd(e))}${e.pri==='urg'?' · Sürgős':''}</span>`:''}</button>`}).join('');
+ const now=calSel===td?`<div class="now" style="top:${mins(nowHM())/60*HP}px"></div>`:'';
+ const ttl=new Date(dn(calSel)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',month:'long',day:'numeric',weekday:'long'});
+ return `<div class="dtop" id="dtop"><div class="wk"><button class="nb" data-dd="-7" aria-label="Előző hét">${I(P.left)}</button>${strip}<button class="nb" data-dd="7" aria-label="Következő hét">${I(P.right)}</button></div>
+ <div class="dh"><b>${esc(ttl)}</b>${calSel!==td?`<button class="btn g s" data-act="caltoday">Ma</button>`:`<span>${es.length} tétel</span>`}</div>
+ ${allDay.length?`<div class="ad"><span>Egész nap</span>${allDay.map(e=>`<button data-act="evopen" data-id="${esc(e.id)}" class="${e.done?'dn':''}" style="--c:${PRI[e.pri][1]}">${esc(e.title)}</button>`).join('')}</div>`:''}
+ </div><div class="tl" id="tl" style="height:${24*HP}px">${hours}${blocks}${now}</div>
+ <p class="note">Koppints egy üres órára új eseményhez, húzd oldalra a lapot a következő vagy előző napért.</p>`}
+function schedH(){const td=today();const m=byDay();const days=Object.keys(m).filter(d=>d>=td).sort().slice(0,40);
+ if(!days.length)return `<p class="empty">Nincs közelgő esemény. A + gombbal adhatsz hozzá.</p>`;let lastM='';
+ return days.map(d=>{const mo=new Date(dn(d)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',year:'numeric',month:'long'});const mh=mo!==lastM?`<p class="smh">${esc(mo)}</p>`:'';lastM=mo;
+  return mh+`<div class="sd ${d===td?'td':''}"><button class="sdd" data-day="${d}">${esc(wdName(d))}<b>${+d.slice(8)}</b></button><div>${m[d].map(e=>`<button class="sde ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" style="--c:${PRI[e.pri][1]}"><b>${esc(e.title)}</b><span>${e.time?esc(e.time)+'–'+esc(evEnd(e)):'Egész nap'} · ${e.type==='task'?'Feladat':'Esemény'} · ${PRI[e.pri][0]}</span></button>`).join('')}</div></div>`}).join('')}
+function notifH(){const perm=('Notification' in window)?Notification.permission:'na';if(perm==='granted')return '';
+ return `<div class="card notif"><span class="av">${I(P.bell)}</span><span class="mid"><b>Értesítések</b>${perm==='default'?'Engedélyezd, hogy jelezzek az emlékeztetőknél.':'Nyitott appnál jelzek; telefonos emlékeztetőhöz mentsd az eseményt a telefon naptárába.'}</span>${perm==='default'?`<button class="btn g s" data-act="perm">Engedély</button>`:''}</div>`}
+function vCal(){const td=today();
+ const overdue=S.ev.filter(e=>!e.done&&e.type==='task'&&e.date<td);
+ const doneL=S.ev.filter(e=>e.done).sort((a,b)=>a.date<b.date?1:-1).slice(0,8);
+ const allOpen=S.ev.filter(e=>!e.done&&e.date>=td).sort((a,b)=>PRIORD[a.pri]-PRIORD[b.pri]||(a.date+(a.time||'99')<b.date+(b.time||'99')?-1:1));
+ const TK=()=>Object.keys(PRI).map(k=>{const L=allOpen.filter(e=>e.pri===k);return L.length?`<div class="sh"><h2 style="display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:${PRI[k][1]}"></i>${PRI[k][0]}</h2><span>${L.length} db</span></div><div class="card" style="padding:4px 16px">${L.map(e=>evRow(e,1)).join('')}</div>`:''}).join('')
+  +(overdue.length?`<div class="sh"><h2>Lejárt feladatok</h2><span>${overdue.length} db</span></div><div class="card" style="padding:4px 16px">${overdue.map(e=>evRow(e,1)).join('')}</div>`:'')
+  +(doneL.length?`<div class="sh"><h2>Kész</h2><span>legutóbbiak</span></div><div class="card" style="padding:4px 16px">${doneL.map(e=>evRow(e,1)).join('')}</div>`:'')
+  +(!allOpen.length&&!overdue.length&&!doneL.length?`<p class="empty">Nincs nyitott teendő. A + gombbal adhatsz hozzá.</p>`:'');
+ const n=overdue.length+allOpen.length;
+ const body=sub.cal==='day'?dayH():sub.cal==='sched'?schedH():sub.cal==='tasks'?TK():monthH();
+ return header()+`<h1 class="t">Naptár</h1>`+subsH('cal',[['month','Hónap'],['day','Nap'],['sched','Ütemterv'],['tasks',`Teendők${n?' · '+n:''}`]])+body+`<p class="note">Minden időpont budapesti idő szerint (${esc(nowHM())}).</p>`}
+function calDay(ds,view){calSel=ds;calY=+ds.slice(0,4);calM=+ds.slice(5,7)-1;if(view)sub.cal=view;calScroll=true;render()}
+function evRow(e,showDate){return `<div class="ev ${e.done?'done':''}"><span class="tm">${showDate?esc(dRel(e.date)):(e.time?esc(e.time):'Egész nap')}</span><span class="pr" style="background:${PRI[e.pri][1]}"></span><button class="mid" data-act="evopen" data-id="${esc(e.id)}" style="text-align:left"><b>${esc(e.title)}</b><span>${e.type==='task'?'Feladat':'Esemény'} · ${PRI[e.pri][0]}${showDate&&e.time?' · '+esc(e.time):''}${e.rem!=='none'?' · '+I(P.bell,'ic" style="width:12px;height:12px;display:inline;vertical-align:-1px'):''}</span></button><button class="ck ${e.done?'on':''}" data-act="evdone" data-id="${esc(e.id)}" aria-label="Kész">${I(P.check)}</button></div>`}
+
+/* ---------- personal / drive ---------- */
+const FOLDERS=[['1E4SngDKDt8Untmcj5oMmt-Uw4PQHufds','Op Personal Brand'],['114O-lIMoO5ppeZbFXrE4zkrTiCvppwnP','Photo'],['1MNite1esdr39i3x9frgJRXow1-3cW2WZ','Work']];
+const BKNAME='personal-app-mentes.json';
+const DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googleapis.com/upload/drive/v3/files';
+let media=[],mState='init',mErr='',upl=null,upTarget=FOLDERS[0][0];const thumbs={},fulls={},tLoading={};
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+let gTok=null,gExp=0,persisted=false;
+const gcid=()=>ls('mono.gcid')||'';
+const gOk=()=>!!gTok&&Date.now()<gExp;
+const whenStr=t=>new Date(t).toLocaleString('hu-HU',{timeZone:TZ,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function syncLine(msg){const sy=$('#sync');if(!sy)return;const bk=+ls('mono.bkdone');sy.textContent=msg||('Mentve ezen a telefonon'+(bk?' · Drive-mentés: '+whenStr(bk):gcid()?' · Drive-mentéshez csatlakozz a Personal fülön':''))}
+function gConnect(){return new Promise((ok,no)=>{const id=gcid();if(!id)return no(new Error('Előbb add meg a Google kulcsot a Beállításokban.'));
+ if(!(window.google&&google.accounts&&google.accounts.oauth2))return no(new Error('A Google belépés még töltődik, próbáld újra pár másodperc múlva.'));
+ try{google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive',
+  callback:r=>{if(r.error)return no(new Error(r.error_description||r.error));gTok=r.access_token;gExp=Date.now()+((+r.expires_in||3600)-90)*1000;ok()},
+  error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'A belépés megszakadt.':'A belépési ablak nem nyílt meg.'))}).requestAccessToken({prompt:ls('mono.gok')?'':'consent'})}catch(e){no(e)}})}
+async function connectDrive(){try{await gConnect();lsSet('mono.gok',1);toast('Drive csatlakoztatva','Képek, videók és automatikus mentés aktív.');await syncFromDrive();loadMedia()}
+ catch(e){toast('Nem sikerült csatlakozni',e.message||String(e));mState=gcid()?'off':'noid';rp()}}
+async function gfetch(url,opt={}){if(!gOk()){mState=gcid()?'off':'noid';rp();throw new Error('A Drive-kapcsolat lejárt, csatlakozz újra.')}
+ const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+gTok}});
+ if(r.status===401){gTok=null;mState='off';rp();throw new Error('A Drive-kapcsolat lejárt, csatlakozz újra.')}
+ if(!r.ok){let t='';try{t=(await r.json()).error.message}catch(e){}throw new Error(r.status===403||r.status===404?'A Google fióknak nincs hozzáférése ehhez a mappához. '+t:'Drive hiba: '+(t||r.status))}return r}
+function vPer(){const list=media.filter(m=>sub.per==='all'||(sub.per==='img'?m.mimeType.startsWith('image/'):m.mimeType.startsWith('video/')));
+ const ni=media.filter(m=>m.mimeType.startsWith('image/')).length,nv=media.length-ni;
+ const status=mState==='noid'?`<div class="card notif"><span class="av">${I(P.img)}</span><span class="mid"><b>Google Drive bekötése</b>A Beállításokban add meg egyszer a Google kulcsot, utána itt látod a képeidet és videóidat.</span><button class="btn g s" data-act="settings">Beállítás</button></div>`
+  :mState==='off'||mState==='init'?`<div class="card notif"><span class="av">${I(P.img)}</span><span class="mid"><b>Csatlakozás a Drive-hoz</b>Egy koppintás, és betöltöm a mappádat. Ez az automatikus mentést is bekapcsolja.</span><button class="btn p s" data-act="gconn">Csatlakozás</button></div>`
+  :mState==='loading'?`<p class="empty">Drive betöltése…</p>`
+  :mState==='err'?`<p class="empty">${esc(mErr)}<br><button class="btn g s" data-act="mreload" style="margin-top:12px">Újra</button></p>`:'';
+ return header()+`<h1 class="t">Personal</h1>`+subsH('per',[['all',`Összes · ${media.length}`],['img',`Fotók · ${ni}`],['vid',`Videók · ${nv}`]])+`
+ <button class="drop" data-act="pick" ${upl?'disabled':''}><span class="av">${I(P.upl)}</span>${upl?`<b>Feltöltés ${upl.i}/${upl.n}</b><span>${esc(upl.name)}</span><div class="prog"><i id="upbar" style="width:${(upl.i-1+upl.p)/upl.n*100}%"></i></div>`:`<b>Kép vagy videó feltöltése</b><span>Egyenesen a Google Drive mappádba kerül</span>`}</button>
+ <div class="f" style="margin-top:12px">${segH('up_t',FOLDERS.map(([id,n])=>[id,n]),upTarget)}</div>
+ ${status}${mState==='ok'?(list.length?`<div class="gal">${list.map(m=>{const v=m.mimeType.startsWith('video/');return `<button class="tile" data-act="media" data-id="${esc(m.id)}" aria-label="${esc(m.title)}">${v?I(P.play):I(P.img)}<img data-fid="${esc(m.id)}" alt="">${v?`<span class="vb">${I(P.play)}Videó</span>`:''}</button>`}).join('')}</div>`:`<p class="empty">${media.length?'Ebben a nézetben nincs elem.':'A mappa még üres. Töltsd fel az első képet vagy videót.'}</p>`):''}
+ <p class="note">Mappa: ${esc(FOLDERS.find(f=>f[0]===upTarget)[1])} · <a href="https://drive.google.com/drive/folders/${esc(upTarget)}" target="_blank" rel="noopener" style="color:var(--mut)">Megnyitás Drive-ban</a>${mState==='ok'?' · <button data-act="mreload" style="color:var(--mut);font-size:12.5px;text-decoration:underline">Frissítés</button>':''}</p>`}
+async function loadMedia(){if(!gOk()){mState=gcid()?'off':'noid';rp();return}mState='loading';rp();
+ try{let all=[];for(const [fid] of FOLDERS){let tok='';for(let i=0;i<5;i++){const q=`'${fid}' in parents and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`;
+   const u=`${DAPI}?q=${encodeURIComponent(q)}&fields=${encodeURIComponent('nextPageToken,files(id,name,mimeType,webViewLink,thumbnailLink,modifiedTime)')}&pageSize=200&supportsAllDrives=true&includeItemsFromAllDrives=true${tok?'&pageToken='+encodeURIComponent(tok):''}`;
+   const j=await (await gfetch(u)).json();all=all.concat(j.files||[]);tok=j.nextPageToken;if(!tok)break}}
+  const seen=new Set();media=all.filter(f=>f&&f.id&&!seen.has(f.id)&&seen.add(f.id)).sort((a,b)=>(b.modifiedTime||'')>(a.modifiedTime||'')?1:-1)
+   .map(f=>({id:String(f.id),title:String(f.name||''),mimeType:String(f.mimeType||''),thumb:/^https:\/\//.test(f.thumbnailLink||'')?f.thumbnailLink:'',viewUrl:/^https:\/\//.test(f.webViewLink||'')?f.webViewLink:'https://drive.google.com/file/d/'+encodeURIComponent(f.id)+'/view'}));
+  mState='ok'}catch(e){mState=gOk()?'err':(gcid()?'off':'noid');mErr=e.message}rp()}
+async function fullBlob(m){if(fulls[m.id])return fulls[m.id];const b=await (await gfetch(`${DAPI}/${encodeURIComponent(m.id)}?alt=media&supportsAllDrives=true`)).blob();return fulls[m.id]=URL.createObjectURL(b)}
+function wireThumbs(){document.querySelectorAll('#v-per img[data-fid]').forEach(im=>{if(im.dataset.w)return;im.dataset.w='1';const m=media.find(x=>x.id===im.dataset.fid);if(!m)return;
+ const fb=async()=>{if(!m.mimeType.startsWith('image/')||tLoading[m.id])return;tLoading[m.id]=1;try{thumbs[m.id]=await fullBlob(m);document.querySelectorAll(`#v-per img[data-fid="${CSS.escape(m.id)}"]`).forEach(x=>x.src=thumbs[m.id])}catch(e){}};
+ im.onload=()=>im.classList.add('ld');im.onerror=fb;const src=thumbs[m.id]||m.thumb;if(src)im.src=src;else fb()})}
+function gUpload(file,parent,onp){return new Promise(async(ok,no)=>{try{
+ const r=await gfetch(`${UAPI}?uploadType=resumable&supportsAllDrives=true&fields=id`,{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':file.type||'application/octet-stream'},body:JSON.stringify({name:file.name||('feltoltes-'+Date.now()),parents:[parent]})});
+ const loc=r.headers.get('Location');if(!loc)throw new Error('A feltöltés nem indult el.');
+ const x=new XMLHttpRequest();x.open('PUT',loc);x.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total)};
+ x.onload=()=>{if(x.status<300){try{ok(JSON.parse(x.responseText||'{}'))}catch(e){ok({})}}else no(new Error('Feltöltési hiba ('+x.status+')'))};x.onerror=()=>no(new Error('Hálózati hiba a feltöltésnél.'));x.send(file)}catch(e){no(e)}})}
+async function uploadFiles(files){files=[...files];if(!files.length)return;if(!gOk()){toast('Nincs Drive-kapcsolat','Csatlakozz a Drive-hoz a Personal fülön.');return}
+ let ok=0,lastErr='';for(let i=0;i<files.length;i++){const f=files[i];upl={i:i+1,n:files.length,name:f.name,p:0};rp();
+  try{const r=await gUpload(f,upTarget,p=>{upl.p=p;const b=$('#upbar');if(b)b.style.width=((i+p)/files.length*100)+'%'});ok++;if(r&&r.id&&f.type.startsWith('image/'))thumbs[String(r.id)]=URL.createObjectURL(f)}catch(e){lastErr=e.message}}
+ upl=null;if(ok)toast('Feltöltve',`${ok} fájl a Drive-ba került.`);if(lastErr)toast('Feltöltési hiba',lastErr);loadMedia()}
+async function openMedia(id){const m=media.find(x=>x.id===id);if(!m)return;const lb=$('#lb');const isV=m.mimeType.startsWith('video/');
+ lb.innerHTML=`<button class="x" data-act="lbx" aria-label="Bezárás">${I(P.x)}</button><div id="lbc"><p class="empty">Betöltés…</p></div><a href="${esc(m.viewUrl)}" target="_blank" rel="noopener">Megnyitás Drive-ban</a>`;lb.classList.add('on');
+ try{const u=await fullBlob(m);const c=$('#lbc');if(!c)return;c.innerHTML=isV?`<video src="${u}" controls playsinline autoplay></video>`:`<img src="${u}" alt="">`}
+ catch(e){const c=$('#lbc');if(c)c.innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+/* backup to Drive */
+let bkT=null;
+function scheduleBackup(){lsSet('mono.at',Date.now());clearTimeout(bkT);bkT=setTimeout(driveBackup,3000)}
+async function findBackup(){let id=ls('mono.bkid');if(id)return id;const q=`name = '${BKNAME}' and '${FOLDERS[0][0]}' in parents and trashed = false`;
+ const j=await (await gfetch(`${DAPI}?q=${encodeURIComponent(q)}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();id=j.files&&j.files[0]&&j.files[0].id;if(id)lsSet('mono.bkid',id);return id||null}
+async function driveBackup(){if(!gOk())return;const body=JSON.stringify({v:1,at:+ls('mono.at')||Date.now(),data:S});
+ try{let id=await findBackup();
+  if(id){try{await gfetch(`${UAPI}/${encodeURIComponent(id)}?uploadType=media&supportsAllDrives=true`,{method:'PATCH',headers:{'Content-Type':'application/json'},body})}catch(e){if(/hozzáférés/.test(e.message)){lsDel('mono.bkid');id=null}else throw e}}
+  if(!id){const bd='bnd'+Date.now();const mp=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:BKNAME,parents:[FOLDERS[0][0]],mimeType:'application/json'})}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`;
+   const j=await (await gfetch(`${UAPI}?uploadType=multipart&supportsAllDrives=true&fields=id`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:mp})).json();if(j.id)lsSet('mono.bkid',j.id)}
+  lsSet('mono.bkdone',Date.now());syncLine()}catch(e){syncLine('Mentve ezen a telefonon · Drive-mentés sikertelen')}}
+async function readBackup(){const id=await findBackup();if(!id)return null;try{return await (await gfetch(`${DAPI}/${encodeURIComponent(id)}?alt=media&supportsAllDrives=true`)).json()}catch(e){return null}}
+const hasData=()=>COLS.some(c=>S[c].length);
+function applyData(d){COLS.forEach(c=>S[c]=Array.isArray(d[c])?d[c]:[]);saveLocal();render()}
+async function syncFromDrive(){try{const b=await readBackup();const la=+ls('mono.at')||0;
+ if(b&&b.data&&(!hasData()||(+b.at||0)>la)){applyData(b.data);lsSet('mono.at',+b.at||Date.now());toast('Adatok visszatöltve','A Drive-mentésből.')}else if(hasData())driveBackup()}catch(e){}}
+function exportFile(){const blob=new Blob([JSON.stringify({v:1,at:Date.now(),data:S},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-app-mentes-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function importFile(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const d=j.data||j;if(!COLS.some(c=>Array.isArray(d[c])))throw 0;applyData(d);scheduleBackup();closeSheet();toast('Visszatöltve','A mentett adatok betöltődtek.')}catch(e){toast('Hibás fájl','Ez nem az app mentésfájlja.')}};r.readAsText(f)}
+
+function render(){const v={home:vHome,fin:vFin,gym:vGym,cal:vCal,per:vPer};for(const k in v){const el=$('#v-'+k);if(k===tab||el.dataset.dirty!=='0'){el.innerHTML=v[k]();el.dataset.dirty=k===tab?'0':'1'}}
+ document.querySelectorAll('.view').forEach(x=>x.dataset.dirty='1');$('#v-'+tab).dataset.dirty='0';
+ if(tab==='per')wireThumbs();
+ if(sheetSpec&&sheetSpec.kind==='exd')refreshExd();
+ if(tab==='cal'&&sub.cal==='day'&&calScroll){calScroll=false;requestAnimationFrame(()=>{const tl=$('#tl');if(!tl)return;const h=calSel===today()?Math.max(0,+bp().hour-1):7;const dt=$('#dtop');window.scrollTo({top:tl.getBoundingClientRect().top+window.scrollY+h*HP-(dt?dt.offsetHeight:0)-24})})}}
+function go(t){tab=t;if(t==='cal')calScroll=true;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo({top:0})}
+
+/* ---------- sheets ---------- */
+const segH=(id,opts,cur)=>`<div class="seg" data-for="${id}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')}</div><input type="hidden" id="${id}" value="${esc(cur)}">`;
+function openSheet(kind,arg){sheetSpec={kind,arg};const sh=$('#sheet');sh.innerHTML='<div class="grab"></div>'+SH[kind](arg);sh.classList.add('on');$('#scrim').classList.add('on');sh.scrollTop=0}
+function closeSheet(){sheetSpec=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const catsH=(type,cur)=>`<div class="cats" id="catbox">${CATS[type].map(([k,l])=>`<button type="button" data-cat="${k}" class="${k===cur?'on':''}">${I(P[k])}${l}</button>`).join('')}</div><input type="hidden" id="f_cat" value="${esc(cur)}">`;
+const SH={
+ tx(id){const t=S.tx.find(x=>x.id===id)||{type:'out',st:'done',amt:'',title:'',cat:'food',date:today()};
+  return `<h3>${id?'Tétel szerkesztése':'Új tétel'}</h3>
+  <div class="f">${segH('f_type',[['out','Kiadás'],['in','Bevétel']],t.type)}</div>
+  <div class="f">${segH('f_st',[['done','Megtörtént'],['plan','Tervezett']],t.st)}</div>
+  <div class="f"><label for="f_amt">Összeg (Ft)</label><input class="in huge" id="f_amt" inputmode="numeric" placeholder="0" value="${t.amt?nf.format(t.amt):''}" autocomplete="off"></div>
+  <div class="f"><label>Kategória</label>${catsH(t.type,t.cat)}</div>
+  <div class="two"><div class="f"><label for="f_title">Megnevezés</label><input class="in" id="f_title" placeholder="pl. Bevásárlás" value="${esc(t.title)}" autocomplete="off"></div>
+  <div class="f"><label for="f_date">Dátum</label><input class="in" type="date" id="f_date" value="${esc(t.date)}"></div></div>
+  <div class="acts">${id?`<button class="btn d" data-act="txdel" data-id="${esc(id)}">${I(P.trash)}</button>`:''}<button class="btn p" data-act="txsave" data-id="${esc(id||'')}">Mentés</button></div>`},
+ exnew(){const m=gymMus==='all'?'Mell':gymMus;return `<h3>Új gyakorlat</h3>
+  <div class="f"><label>Izomcsoport</label><div class="chips" style="flex-wrap:wrap;margin:0;padding:0">${MUS.map(x=>`<button type="button" class="chip ${x===m?'on':''}" data-xm="${esc(x)}">${esc(x)}</button>`).join('')}</div><input type="hidden" id="x_mus" value="${esc(m)}"></div>
+  <div class="f"><label for="x_name">Gyakorlat neve</label><input class="in" id="x_name" placeholder="pl. Fekvenyomás" autocomplete="off"><div class="sug" id="sug">${sugH(m)}</div></div>
+  <div class="two"><div class="f"><label for="x_kg">Jelenlegi súly (kg)</label><input class="in" id="x_kg" inputmode="decimal" placeholder="opcionális"></div><div class="f"><label for="x_reps">Ismétlés</label><input class="in" id="x_reps" inputmode="numeric" placeholder="opcionális"></div></div>
+  <div class="acts"><button class="btn p" data-act="exsave">Hozzáadás</button></div>`},
+ exd(id){return `<div id="exd"></div>`},
+ set(){const bk=+ls('mono.bkdone');return `<h3>Beállítások</h3>
+  <div class="card" style="margin-bottom:12px"><p class="lbl">Adatmentés</p><p style="margin:6px 0 2px;font-weight:500">Minden automatikusan mentődik ezen a telefonon</p><span class="delta">${persisted?'Tartós tárolás bekapcsolva · ':''}${bk?'Utolsó Drive-mentés: '+esc(whenStr(bk)):gOk()?'Drive-mentés hamarosan':'Drive-mentés: csatlakozz a Drive-hoz'}</span></div>
+  <div class="two"><button class="btn g" data-act="exp">${I(P.dl)}Mentés fájlba</button><button class="btn g" data-act="imp">${I(P.upl)}Visszatöltés</button></div>
+  <div class="sh"><h2>Google Drive</h2><span>${gOk()?'Csatlakoztatva':'Nincs csatlakoztatva'}</span></div>
+  <div class="f"><label for="g_cid">Google kulcs (OAuth Client ID)</label><input class="in" id="g_cid" value="${esc(gcid())}" placeholder="….apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="acts" style="margin-top:6px"><button class="btn p" data-act="gsave">${gOk()?'Újracsatlakozás':'Mentés és csatlakozás'}</button></div>
+  ${gOk()?`<button class="btn g" style="width:100%;margin-top:10px" data-act="grestore">Visszatöltés a Drive-mentésből</button>`:''}
+  <p class="note">Amíg a Drive csatlakoztatva van, minden változás után automatikusan frissül a mentés a Drive-mappádban (${esc(BKNAME)}). Új telefonon csatlakozás után az adatok maguktól visszatöltődnek.</p>`},
+ gl(id){const g=S.gl.find(x=>x.id===id)||{name:'',target:'',saved:0,deadline:''};const i=id?goalInfo(g):null;
+  return `<h3>${id?esc(g.name):'Új pénzügyi cél'}</h3>
+  ${id?`<div class="card" style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div class="gr">${ringSVG(i.pct)}<span>${Math.floor(i.pct)}%</span></div><div><p class="big chrome" style="font-size:26px">${money(g.saved)}</p><span class="delta">${i.left>0?`még ${money(i.left)} hiányzik`:'Cél elérve'}</span></div></div>
+  <div class="f"><label for="g_dep">Befizetés a célra (Ft)</label><div class="two"><input class="in" id="g_dep" inputmode="numeric" placeholder="pl. 50 000" autocomplete="off"><button class="btn p" data-act="gldep" data-id="${esc(id)}">Befizetés</button></div></div>
+  <div class="sh" style="margin-top:22px"><h2>Cél beállításai</h2></div>`:''}
+  <div class="f"><label for="g_name">Cél neve</label><input class="in" id="g_name" placeholder="pl. Vésztartalék, Új autó" value="${esc(g.name)}" autocomplete="off"></div>
+  <div class="two"><div class="f"><label for="g_target">Célösszeg (Ft)</label><input class="in" id="g_target" inputmode="numeric" placeholder="1 000 000" value="${g.target?nf.format(g.target):''}"></div>
+  <div class="f"><label for="g_saved">Már megvan (Ft)</label><input class="in" id="g_saved" inputmode="numeric" placeholder="0" value="${g.saved?nf.format(g.saved):''}"></div></div>
+  <div class="f"><label for="g_deadline">Határidő (opcionális)</label><input class="in" type="date" id="g_deadline" value="${esc(g.deadline)}"></div>
+  <div class="acts">${id?`<button class="btn d" data-act="gldel" data-id="${esc(id)}">${I(P.trash)}</button>`:''}<button class="btn ${id?'g':'p'}" data-act="glsave" data-id="${esc(id||'')}">${id?'Beállítások mentése':'Cél létrehozása'}</button></div>`},
+ ev(arg){const pre=arg&&typeof arg==='object'?arg:{};const id=typeof arg==='string'&&S.ev.some(x=>x.id===arg)?arg:'';const e=S.ev.find(x=>x.id===id)||{title:'',type:'event',date:pre.date||calSel,time:pre.time||'',end:pre.end||'',pri:'mid',rem:'30',note:''};
+  return `<h3>${id?'Szerkesztés':'Új esemény vagy feladat'}</h3>
+  <div class="f">${segH('e_type',[['event','Esemény'],['task','Feladat']],e.type)}</div>
+  <div class="f"><label for="e_title">Cím</label><input class="in" id="e_title" placeholder="Mi a teendő?" value="${esc(e.title)}" autocomplete="off"></div>
+  <div class="two"><div class="f"><label for="e_date">Nap</label><input class="in" type="date" id="e_date" value="${esc(e.date)}"></div><div class="f"><label for="e_time">Kezdés (Budapest)</label><input class="in" type="time" id="e_time" value="${esc(e.time)}"></div></div>
+  <div class="two"><div class="f"><label for="e_end">Befejezés</label><input class="in" type="time" id="e_end" value="${esc(e.time?evEnd(e):e.end||'')}"></div><div class="f" style="display:flex;align-items:flex-end"><p class="note" style="margin:0 0 6px">Kezdés nélkül egész napos.</p></div></div>
+  <div class="f"><label>Sürgősség</label>${segH('e_pri',Object.entries(PRI).map(([k,v])=>[k,v[0]]),e.pri)}</div>
+  <div class="f"><label for="e_rem">Értesítés</label><select class="in" id="e_rem">${REM.map(([v,l])=>`<option value="${v}" ${v===e.rem?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="f"><label for="e_note">Jegyzet</label><textarea class="in" id="e_note" placeholder="Részletek, helyszín…">${esc(e.note)}</textarea></div>
+  <div class="acts">${id?`<button class="btn d" data-act="evdel" data-id="${esc(id)}">${I(P.trash)}</button>`:''}<button class="btn g" data-act="ics" data-id="${esc(id)}">${I(P.dl)}Telefon naptár</button><button class="btn p" data-act="evsave" data-id="${esc(id)}">Mentés</button></div>`}
+};
+const sugH=m=>(SUG[m]||[]).map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join('');
+function refreshExd(){const box=$('#exd');if(!box)return;const e=S.ex.find(x=>x.id===sheetSpec.arg);if(!e){closeSheet();return}
+ const s=exStat(e);const w=Math.min(window.innerWidth,480)-40;const keep={kg:val('l_kg'),reps:val('l_reps'),date:val('l_date')||today()};
+ box.innerHTML=`<p class="lbl">${esc(e.mus)}</p><h3 style="margin:4px 0 6px">${esc(e.name)}</h3>
+ <p class="big chrome">${s.L.length?kgf(s.last)+' kg':'—'}</p><span class="delta ${s.pct>0?'up':''}">${s.L.length>1?`${(s.pct>=0?'+':'')}${s.pct.toFixed(1).replace('.',',')} % · ${kgf(s.first)} → ${kgf(s.last)} kg · csúcs ${kgf(s.best)} kg`:'Rögzíts több mérést a görbéhez'}</span>
+ <div class="chart">${lineSVG(s.L.map((l,i)=>({x:dn(l.date)+i*1e-3,y:l.kg})),w,160,{id:'exd',pts:1,xl:x=>dShort(dsFromDn(Math.floor(x))),yl:v=>kgf(v)+' kg',empty:'Legalább két mérés kell a grafikonhoz'})}</div>
+ <div class="sh" style="margin-top:20px"><h2>Új súly rögzítése</h2></div>
+ <div class="two"><div class="f"><label for="l_kg">Súly (kg)</label><input class="in" id="l_kg" inputmode="decimal" placeholder="${s.L.length?kgf(s.last):'0'}" value="${esc(keep.kg)}"></div><div class="f"><label for="l_reps">Ismétlés</label><input class="in" id="l_reps" inputmode="numeric" placeholder="opcionális" value="${esc(keep.reps)}"></div></div>
+ <div class="two"><div class="f"><label for="l_date">Dátum</label><input class="in" type="date" id="l_date" value="${esc(keep.date)}"></div><div class="f" style="display:flex;align-items:flex-end"><button class="btn p" style="width:100%" data-act="logsave">Rögzítés</button></div></div>
+ <div class="sh"><h2>Előzmények</h2><span>${s.L.length} mérés</span></div>
+ <div class="list">${s.L.slice().reverse().map((l,i,a)=>{const prev=a[i+1];const d=prev?l.kg-prev.kg:0;return `<div class="row"><span class="mid"><b>${kgf(l.kg)} kg${l.reps?` <span style="font-weight:400">× ${esc(l.reps)}</span>`:''}</b><span>${esc(dRel(l.date))}</span></span><span class="delta ${d>0?'up':''}" style="margin-right:6px">${prev?(d>=0?'+':'')+kgf(d):''}</span><button class="nb" data-act="logdel" data-id="${esc(l.id)}" aria-label="Mérés törlése">${I(P.trash)}</button></div>`}).join('')||'<p class="empty">Még nincs mérés.</p>'}</div>
+ <div class="acts"><button class="btn d" data-act="exdel" data-id="${esc(e.id)}" style="flex:none">${I(P.trash)}Gyakorlat törlése</button></div>`}
+
+/* ---------- actions ---------- */
+const num=s=>parseFloat(String(s).replace(/\s| /g,'').replace(',','.'));
+let armed=null;
+function arm(btn,key){if(armed===key)return true;armed=key;btn.dataset.old=btn.innerHTML;btn.innerHTML='Biztosan?';setTimeout(()=>{if(armed===key){armed=null;if(btn.isConnected)btn.innerHTML=btn.dataset.old}},3000);return false}
+function ics(e){const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const ex=s=>String(s||'').replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Personal//HU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'@personal','DTSTAMP:'+z(new Date())];
+ if(e.time){const s=bpToDate(e.date,e.time);L.push('DTSTART:'+z(s),'DTEND:'+z(bpToDate(e.date,evEnd(e))))}else{L.push('DTSTART;VALUE=DATE:'+e.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+addDays(e.date,1).replace(/-/g,''))}
+ L.push('SUMMARY:'+ex((e.pri==='urg'?'❗ ':'')+e.title),'DESCRIPTION:'+ex(`${PRI[e.pri][0]} · ${e.type==='task'?'Feladat':'Esemény'}${e.note?'\n'+e.note:''}`),'PRIORITY:'+({urg:1,high:3,mid:5,low:9}[e.pri]));
+ if(e.rem!=='none')L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ex(e.title),'TRIGGER:-PT'+(+e.rem)+'M','END:VALARM');
+ L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n')}
+function saveIcs(e){const fn=(e.title||'esemeny').replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)+'.ics';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(e)],{type:'text/calendar'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast('Kész','Nyisd meg a fájlt, és add a telefon naptárához.')}
+function evFromForm(id){const o=S.ev.find(x=>x.id===id)||{};return{...o,id:id||uid(),title:val('e_title'),type:val('e_type'),date:val('e_date')||calSel,time:val('e_time'),end:val('e_time')?val('e_end'):'',pri:val('e_pri'),rem:val('e_rem'),note:val('e_note'),done:!!o.done,at:o.at||Date.now()}}
+
+document.addEventListener('click',ev=>{const t=ev.target;
+ const nb=t.closest('nav button');if(nb){go(nb.dataset.tab);return}
+ const gb=t.closest('[data-go]');if(gb){go(gb.dataset.go);return}
+ const su=t.closest('.subs button');if(su){sub[su.parentElement.dataset.sub]=su.dataset.v;render();return}
+ const sgo=t.closest('[data-sub-go]');if(sgo){sub.fin=sgo.dataset.subGo;render();return}
+ const sb=t.closest('.seg button');if(sb){const seg=sb.parentElement;seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sb));
+  if(seg.dataset.for){const inp=document.getElementById(seg.dataset.for);inp.value=sb.dataset.v;inp.dispatchEvent(new Event('change',{bubbles:true}))}
+  else if(seg.dataset.set==='finRange'){finRange=+sb.dataset.v;render()}else if(seg.dataset.set==='finFilter'){finFilter=sb.dataset.v;render()}return}
+ const cb=t.closest('[data-cat]');if(cb){document.querySelectorAll('#catbox button').forEach(b=>b.classList.toggle('on',b===cb));$('#f_cat').value=cb.dataset.cat;return}
+ const xm=t.closest('[data-xm]');if(xm){xm.parentElement.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===xm));$('#x_mus').value=xm.dataset.xm;$('#sug').innerHTML=sugH(xm.dataset.xm);return}
+ const sg=t.closest('[data-sug]');if(sg){$('#x_name').value=sg.dataset.sug;return}
+ const mu=t.closest('[data-mus]');if(mu){gymMus=mu.dataset.mus;render();return}
+ const dy=t.closest('[data-day]');if(dy){calDay(dy.dataset.day,'day');return}
+ const dd=t.closest('[data-dd]');if(dd){calDay(addDays(calSel,+dd.dataset.dd));return}
+ const sl=t.closest('[data-slot]');if(sl){const h=+sl.dataset.slot;openSheet('ev',{date:calSel,time:hm(h*60),end:hm(h*60+60)});return}
+ const mo=t.closest('[data-mo]');if(mo){calM+=+mo.dataset.mo;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render();return}
+ const a=t.closest('[data-act]');if(!a)return;const id=a.dataset.id;
+ switch(a.dataset.act){
+  case 'tx':openSheet('tx',id);break;
+  case 'txsave':{const amt=num(val('f_amt'));if(!(amt>0)){toast('Hiányzó összeg','Adj meg egy pozitív összeget.');return}
+   const o=S.tx.find(x=>x.id===id)||{};put('tx',{...o,id:id||uid(),type:val('f_type'),st:val('f_st'),amt:Math.round(amt),cat:val('f_cat'),title:val('f_title'),date:val('f_date')||today(),at:o.at||Date.now()});closeSheet();break}
+  case 'txdel':if(arm(a,'tx'+id)){armed=null;del('tx',id);closeSheet()}break;
+  case 'ex':openSheet('exd',id);refreshExd();break;
+  case 'exsave':{const name=val('x_name');if(!name){toast('Hiányzó név','Írd be a gyakorlat nevét.');return}
+   const e={id:uid(),name,mus:val('x_mus'),at:Date.now()};put('ex',e);const kg=num(val('x_kg'));if(kg>0)put('lg',{id:uid(),ex:e.id,kg,reps:val('x_reps'),date:today(),at:Date.now()});gymMus=e.mus;closeSheet();render();break}
+  case 'logsave':{const kg=num(val('l_kg'));if(!(kg>0)){toast('Hiányzó súly','Add meg a kilogrammot.');return}
+   const exid=sheetSpec.arg;$('#l_kg').value='';$('#l_reps').value='';put('lg',{id:uid(),ex:exid,kg,reps:val('l_reps'),date:val('l_date')||today(),at:Date.now()});break}
+  case 'logdel':del('lg',id);break;
+  case 'exdel':if(arm(a,'ex'+id)){armed=null;S.lg.filter(l=>l.ex===id).forEach(l=>del('lg',l.id));del('ex',id);closeSheet()}break;
+  case 'evopen':openSheet('ev',id);break;
+  case 'evdone':{const e=S.ev.find(x=>x.id===id);if(e)put('ev',{...e,done:!e.done});break}
+  case 'evsave':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Adj címet az eseménynek.');return}put('ev',e);calSel=e.date;calY=+e.date.slice(0,4);calM=+e.date.slice(5,7)-1;closeSheet();render();break}
+  case 'evdel':if(arm(a,'ev'+id)){armed=null;del('ev',id);closeSheet()}break;
+  case 'ics':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Előbb adj címet.');return}saveIcs(e);break}
+  case 'gl':openSheet('gl',id);break;
+  case 'glnew':openSheet('gl');break;
+  case 'glsave':{const name=val('g_name'),target=num(val('g_target'));if(!name||!(target>0)){toast('Hiányzó adat','Adj nevet és célösszeget.');return}
+   const o=S.gl.find(x=>x.id===id)||{};put('gl',{...o,id:id||uid(),name,target:Math.round(target),saved:Math.round(num(val('g_saved'))||0),deadline:val('g_deadline'),at:o.at||Date.now()});closeSheet();break}
+  case 'gldep':{const amt=num(val('g_dep'));const g=S.gl.find(x=>x.id===id);if(!g||!(amt>0)){toast('Hiányzó összeg','Add meg a befizetett összeget.');return}
+   put('gl',{...g,saved:g.saved+Math.round(amt)});put('tx',{id:uid(),type:'out',st:'done',amt:Math.round(amt),cat:'save',title:'Cél: '+g.name,date:today(),at:Date.now()});
+   toast('Befizetve',`${money(amt)} → ${g.name}`);openSheet('gl',id);break}
+  case 'gldel':if(arm(a,'gl'+id)){armed=null;del('gl',id);closeSheet()}break;
+  case 'pick':if(!gOk()){if(gcid())connectDrive();else openSheet('set');return}$('#picker').click();break;
+  case 'settings':openSheet('set');break;
+  case 'gconn':connectDrive();break;
+  case 'gsave':{const v=val('g_cid');if(!/\.apps\.googleusercontent\.com$/.test(v)){toast('Hibás kulcs','A kulcs így végződik: .apps.googleusercontent.com');return}lsSet('mono.gcid',v);closeSheet();connectDrive();break}
+  case 'grestore':if(arm(a,'gr')){armed=null;readBackup().then(b=>{if(b&&b.data){applyData(b.data);lsSet('mono.at',+b.at||Date.now());closeSheet();toast('Visszatöltve','A Drive-mentés betöltődött.')}else toast('Nincs mentés','A Drive-on még nincs mentés.')})}break;
+  case 'exp':exportFile();break;
+  case 'imp':$('#impf').click();break;
+  case 'media':openMedia(id);break;
+  case 'lbx':$('#lb').classList.remove('on');$('#lb').innerHTML='';break;
+  case 'mreload':loadMedia();break;
+  case 'caltoday':calDay(today());break;
+  case 'perm':try{Notification.requestPermission().then(()=>render())}catch(e){toast('Nem támogatott','Ebben a nézetben az értesítés nem engedélyezhető.')}break;
+ }});
+$('#impf').addEventListener('change',e=>{const f=e.target.files[0];if(f)importFile(f);e.target.value=''});
+$('#picker').addEventListener('change',e=>{const fs=e.target.files;uploadFiles(fs);e.target.value=''});
+document.addEventListener('change',e=>{if(e.target.id==='e_time'){const en=$('#e_end');if(en&&e.target.value&&(!en.value||mins(en.value)<=mins(e.target.value)))en.value=hm(mins(e.target.value)+60);return}if(e.target.id==='up_t'){upTarget=e.target.value;render();return}if(e.target.id==='f_type'){const t=e.target.value;$('#catbox').outerHTML=catsH(t,CATS[t][0][0]).replace(/<input[^>]+>$/,'');$('#f_cat').value=CATS[t][0][0]}});
+document.addEventListener('input',e=>{if(['f_amt','g_target','g_saved','g_dep'].includes(e.target.id)){const n=e.target.value.replace(/[^\d]/g,'');e.target.value=n?nf.format(+n):''}});
+$('#scrim').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#fab').addEventListener('click',()=>{if(tab==='per'){if(gOk())$('#picker').click();else if(gcid())connectDrive();else openSheet('set');return}if(tab==='fin'&&sub.fin==='goals'){openSheet('gl');return}if(tab==='gym')openSheet('exnew');else if(tab==='cal'){const h=sub.cal==='day'?(calSel===today()?Math.min(23,+bp().hour+1):9):null;openSheet('ev',h===null?{date:calSel}:{date:calSel,time:hm(h*60),end:hm(h*60+60)})}else openSheet('tx')});
+let cx0=null,cy0=0;const vc=$('#v-cal');vc.addEventListener('touchstart',e=>{if(sub.cal!=='day'||sheetSpec)return;cx0=e.touches[0].clientX;cy0=e.touches[0].clientY},{passive:true});
+vc.addEventListener('touchend',e=>{if(cx0===null)return;const dx=e.changedTouches[0].clientX-cx0,dy=e.changedTouches[0].clientY-cy0;cx0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){calSel=addDays(calSel,dx<0?1:-1);calY=+calSel.slice(0,4);calM=+calSel.slice(5,7)-1;render()}});
+let sy0=null;$('#sheet').addEventListener('touchstart',e=>{sy0=$('#sheet').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+$('#sheet').addEventListener('touchend',e=>{if(sy0!==null&&e.changedTouches[0].clientY-sy0>110)closeSheet();sy0=null});
+
+/* ---------- toast & reminders ---------- */
+let tt;function toast(a,b){const el=$('#toast');el.innerHTML=`<span class="av">${I(P.bell)}</span><span><b>${esc(a)}</b><span>${esc(b)}</span></span>`;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4200)}
+function seen(){try{return JSON.parse(localStorage.getItem('mono.fired')||'{}')}catch(e){return{}}}
+function tick(){document.querySelectorAll('[data-clock]').forEach(c=>c.textContent='Budapest · '+nowHM());
+ const now=Date.now(),f=seen();let ch=false;
+ S.ev.forEach(e=>{if(e.done||e.rem==='none')return;const at=+bpToDate(e.date,e.time||'09:00')-(+e.rem)*6e4;const k=e.id+'@'+at;
+  if(now>=at&&now-at<6*36e5&&!f[k]){f[k]=1;ch=true;const body=`${e.time?e.time+' · ':''}${PRI[e.pri][0]}`;toast(e.title,body);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){}
+   try{if('Notification' in window&&Notification.permission==='granted'){const o={body,tag:k,icon:'icon-192.png'};navigator.serviceWorker&&navigator.serviceWorker.controller?navigator.serviceWorker.ready.then(r=>r.showNotification(e.title,o)):new Notification(e.title,o)}}catch(x){}}});
+ if(ch)try{localStorage.setItem('mono.fired',JSON.stringify(f))}catch(x){}}
+setInterval(tick,20000);
+
+/* ---------- boot ---------- */
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+function start(d){d=d||{};if(d.tab)tab=d.tab;if(d.sub)Object.assign(sub,d.sub);if(d.finRange)finRange=d.finRange;if(d.gymMus)gymMus=d.gymMus;if(d.calSel)calSel=d.calSel;if(d.calY)calY=d.calY;if(d.calM!=null)calM=d.calM;
+ go(tab);if(d.sheet){openSheet(d.sheet.kind,d.sheet.arg);if(d.sheet.kind==='exd')refreshExd();setTimeout(()=>{Object.entries(d.vals||{}).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v});
+  document.querySelectorAll('#sheet .seg[data-for]').forEach(sg=>{const v=document.getElementById(sg.dataset.for).value;sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))})},0)}tick()}
+start({});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{persisted=v})}catch(e){}
+mState=gcid()?'off':'noid';syncLine();render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
