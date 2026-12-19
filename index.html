@@ -276,6 +276,30 @@ nav button{font-size:10px}
 .gbar .mid b{color:var(--ink);font-size:14px;font-weight:500}
 .gbar .mid span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gdot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}.gdot.on{background:#b9d4ff;box-shadow:0 0 0 4px rgba(185,212,255,.12)}
+
+.colp{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0}
+.colp button{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--bg,#0b0b0d);transition:transform .15s}
+.colp button.on{border-color:var(--ink);transform:scale(1.08)}
+.calh.wkh{gap:6px}.calh.wkh b{flex:1;text-align:center;text-transform:capitalize}
+.wgrid{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr))}
+.wh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;font-size:11px;color:var(--dim)}
+.wh b{font-size:16px;font-weight:400;color:var(--ink);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
+.wh.td span{color:var(--ice)}.wh.td b{background:var(--chrome);color:#060607;font-weight:600}
+.wadr{border-top:1px solid var(--line);padding:4px 0}
+.wadl{font-size:10px;color:var(--dim);line-height:1.2;align-self:center;padding-right:4px}
+.wad{display:flex;flex-direction:column;gap:2px;padding:0 1px;min-width:0}
+.wad button{font-size:11px;line-height:1.3;text-align:left;padding:2px 4px;border-radius:5px;background:color-mix(in srgb,var(--c) 26%,#111114);border-left:2px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wad button.dn{opacity:.45;text-decoration:line-through}
+.wkt .hr::before{left:44px}.wkt .hr span{width:38px}
+.wcol{position:absolute;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
+.wkb{padding:3px 4px;border-radius:6px}.wkb b{font-size:11px;white-space:normal;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.wkb span{font-size:10px}
+.calrow{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;border-bottom:1px solid var(--line);text-align:left}
+.calrow:last-child{border-bottom:0}
+.calrow i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#060607;flex:none}
+.calrow i.off{background:transparent!important;box-shadow:inset 0 0 0 2px var(--dim)}
+.calrow i svg{width:14px;height:14px}
+.calrow span{display:flex;flex-direction:column;min-width:0}.calrow b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.calrow small{font-size:12px;color:var(--dim)}
+.gbar .btn.s{flex:none}
 /* ---------- desktop ---------- */
 @media (min-width:900px){
  .app{max-width:1180px;margin:0 0 0 248px;padding:34px 44px 60px}
@@ -472,7 +496,7 @@ function txRow(t){const ic=I(P[t.cat]||P.other);return `<button class="row" data
 
 function vHome(){const b=balance(),pj=projected(),inc=monthSum('in'),out=monthSum('out');
  const recent=S.tx.filter(t=>t.type==='out'&&t.st==='done').sort((a,b)=>(b.date+b.at)>(a.date+a.at)?1:-1).slice(0,6);
- const td=today();const nx=S.ev.filter(e=>!e.done&&(e.date>td||(e.date===td&&(!e.time||e.time>=nowHM())))).sort((a,b)=>(a.date+(a.time||'99'))<(b.date+(b.time||'99'))?-1:1)[0];
+ const td=today();const nx=occ(td,addDays(td,120)).filter(e=>!e.done&&(e.date>td||(e.date===td&&(!e.time||e.time>=nowHM())))).sort((a,b)=>(a.date+(a.time||'99'))<(b.date+(b.time||'99'))?-1:1)[0];
  const ss=strengthSeries();const si=ss.length?ss[ss.length-1].y-100:null;
  const urgent=S.ev.filter(e=>!e.done&&e.pri==='urg').length;
  return header()+`<section class="hero"><div class="ring"></div><p class="lbl">Teljes egyenleg</p>
@@ -533,17 +557,39 @@ const hm=t=>{t=Math.max(0,Math.min(t,24*60-1));return String(Math.floor(t/60)).p
 const evEnd=e=>e.end&&mins(e.end)>mins(e.time)?e.end:hm(mins(e.time)+60);
 const WD=['H','K','Sze','Cs','P','Szo','V'];
 const wdName=ds=>new Date(dn(ds)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',weekday:'short'}).replace('.','');
-const byDay=()=>{const m={};S.ev.forEach(e=>(m[e.date]=m[e.date]||[]).push(e));for(const k in m)m[k].sort((a,b)=>(!a.time?-1:!b.time?1:a.time<b.time?-1:1));return m};
+const p2=n=>String(n).padStart(2,'0');
+const wdi=ds=>(new Date(dn(ds)*864e5).getUTCDay()+6)%7;
+const GCOL={'1':['Levendula','#7986cb'],'2':['Zsálya','#33b679'],'3':['Szőlő','#8e24aa'],'4':['Flamingó','#e67c73'],'5':['Banán','#f6bf26'],'6':['Mandarin','#f4511e'],'7':['Páva','#039be5'],'8':['Grafit','#616161'],'9':['Áfonya','#3f51b5'],'10':['Bazsalikom','#0b8043'],'11':['Paradicsom','#d50000']};
+const evCol=e=>e.col&&GCOL[e.col]?GCOL[e.col][1]:e.ccol||(PRI[e.pri]||PRI.mid)[1];
+const isRecL=e=>!!e.rec&&e.rec!=='none';
+const isRec=e=>isRecL(e)||!!e.grec;
+let evOd='';
+function hiddenCals(){try{return new Set(JSON.parse(localStorage.getItem('mono.chide')||'[]'))}catch(e){return new Set()}}
+function recDates(e,a,b){const ex=new Set([...(e.ex||[]),...(e.gx||[])]);const end=e.until&&e.until<b?e.until:b;const span=e.edate&&e.edate>e.date?dn(e.edate)-dn(e.date):0;
+ let from=addDays(a,-span);if(from<e.date)from=e.date;const out=[];if(from>end)return out;
+ const d0=e.date,m0=+d0.slice(5,7),dd0=+d0.slice(8);
+ if(e.rec==='monthly'||e.rec==='yearly'){let y=+from.slice(0,4),m=e.rec==='yearly'?m0:+from.slice(5,7);
+  for(let i=0;i<3000;i++){const ds=`${y}-${p2(m)}-${p2(dd0)}`;if(ds>end)break;if(new Date(Date.UTC(y,m-1,dd0)).getUTCDate()===dd0&&ds>=from&&!ex.has(ds))out.push(ds);if(e.rec==='yearly')y++;else{m++;if(m>12){m=1;y++}}}}
+ else{const w0=wdi(d0);for(let k=dn(from),K=dn(end);k<=K;k++){const ds=dsFromDn(k);if(e.rec==='weekly'&&wdi(ds)!==w0)continue;if(e.rec==='weekdays'&&wdi(ds)>4)continue;if(!ex.has(ds))out.push(ds)}}
+ return out}
+function occ(a,b){const hid=hiddenCals();const out=[];
+ S.ev.forEach(e=>{if(!e.date||(e.cal&&hid.has(e.cal)))return;const span=e.edate&&e.edate>e.date?dn(e.edate)-dn(e.date):0;
+  const starts=isRecL(e)?recDates(e,a,b):(e.date<=b&&addDays(e.date,span)>=a?[e.date]:[]);
+  starts.forEach(sd=>{const done=isRecL(e)?(e.dn||[]).includes(sd):!!e.done;
+   for(let k=0;k<=span;k++){const ds=k?addDays(sd,k):sd;if(ds<a||ds>b)continue;out.push({...e,date:ds,od:sd,done,time:span?'':e.time,multi:span>0})}})});
+ return out}
+const byDay=(a=addDays(calSel,-45),b=addDays(calSel,45))=>{const m={};occ(a,b).forEach(e=>(m[e.date]=m[e.date]||[]).push(e));for(const k in m)m[k].sort((x,y)=>(!x.time?-1:!y.time?1:x.time<y.time?-1:1));return m};
+const recLabel=(r,ds)=>{const d=new Date(dn(ds)*864e5);return r==='daily'?'Naponta':r==='weekly'?'Minden héten, '+d.toLocaleDateString('hu-HU',{timeZone:'UTC',weekday:'long'}):r==='weekdays'?'Minden hétköznap (H–P)':r==='monthly'?`Minden hónapban, ${d.getUTCDate()}-án/én`:r==='yearly'?'Minden évben, '+d.toLocaleDateString('hu-HU',{timeZone:'UTC',month:'long',day:'numeric'}):'Nem ismétlődik'};
 function layoutDay(es){const items=es.map(e=>({e,s:mins(e.time),t:Math.max(mins(evEnd(e)),mins(e.time)+25)})).sort((a,b)=>a.s-b.s||b.t-a.t);
  const out=[];let grp=[],gEnd=-1;
  const flush=()=>{const cols=[];grp.forEach(it=>{let c=0;while(cols[c]>it.s)c++;cols[c]=it.t;it.c=c});grp.forEach(it=>{it.n=cols.length;out.push(it)});grp=[];gEnd=-1};
  items.forEach(it=>{if(grp.length&&it.s>=gEnd)flush();grp.push(it);gEnd=Math.max(gEnd,it.t)});if(grp.length)flush();return out}
 function monthH(){const td=today();const first=new Date(Date.UTC(calY,calM,1));const lead=(first.getUTCDay()+6)%7;const dim=new Date(Date.UTC(calY,calM+1,0)).getUTCDate();
- const startDn=dn(`${calY}-${String(calM+1).padStart(2,'0')}-01`)-lead;const cells=Math.ceil((lead+dim)/7)*7;const m=byDay();
+ const startDn=dn(`${calY}-${String(calM+1).padStart(2,'0')}-01`)-lead;const cells=Math.ceil((lead+dim)/7)*7;const m=byDay(dsFromDn(startDn),dsFromDn(startDn+cells-1));
  let g='';for(let i=0;i<cells;i++){const ds=dsFromDn(startDn+i);const o=+ds.slice(5,7)-1!==calM;const es=m[ds]||[];
-  g+=`<button class="mc ${o?'o':''} ${ds===td?'td':''} ${ds===calSel?'sel':''}" data-day="${ds}" aria-label="${esc(dLong(ds))}"><span class="mn">${+ds.slice(8)}</span>${es.slice(0,2).map(e=>`<span class="ce ${e.done?'d':''}" style="--c:${PRI[e.pri][1]}">${esc(e.title)}</span>`).join('')}${es.length>2?`<span class="more">+${es.length-2}</span>`:''}</button>`}
+  g+=`<button class="mc ${o?'o':''} ${ds===td?'td':''} ${ds===calSel?'sel':''}" data-day="${ds}" aria-label="${esc(dLong(ds))}"><span class="mn">${+ds.slice(8)}</span>${es.slice(0,2).map(e=>`<span class="ce ${e.done?'d':''}" style="--c:${evCol(e)}">${esc(e.title)}</span>`).join('')}${es.length>2?`<span class="more">+${es.length-2}</span>`:''}</button>`}
  const mLabel=first.toLocaleDateString('hu-HU',{timeZone:'UTC',year:'numeric',month:'long'});
- const up=S.ev.filter(e=>!e.done&&(e.date>td||(e.date===td&&(!e.time||evEnd(e)>=nowHM())))).sort((a,b)=>(a.date+(a.time||'00'))<(b.date+(b.time||'00'))?-1:1).slice(0,3);
+ const up=occ(td,addDays(td,120)).filter(e=>!e.done&&(e.date>td||(e.date===td&&(!e.time||evEnd(e)>=nowHM())))).sort((a,b)=>(a.date+(a.time||'00'))<(b.date+(b.time||'00'))?-1:1).slice(0,3);
  return `<div class="card mcard"><div class="calh"><button class="nb" data-mo="-1" aria-label="Előző hónap">${I(P.left)}</button><b>${esc(mLabel)}</b><button class="nb" data-mo="1" aria-label="Következő hónap">${I(P.right)}</button></div>
  <div class="mgrid">${WD.map(d=>`<span class="wd">${d}</span>`).join('')}${g}</div></div>
  <p class="note">Koppints egy napra a napi nézethez.</p>
@@ -553,18 +599,32 @@ function dayH(){const td=today();const m=byDay();const es=m[calSel]||[];const al
  const strip=Array.from({length:7},(_,i)=>{const ds=dsFromDn(ws+i);const n=(m[ds]||[]).filter(e=>!e.done).length;return `<button class="wd2 ${ds===calSel?'sel':''} ${ds===td?'td':''}" data-day="${ds}">${WD[i]}<b>${+ds.slice(8)}</b><i style="opacity:${n?1:0}"></i></button>`}).join('');
  const lay=layoutDay(timed);
  const hours=Array.from({length:24},(_,h)=>`<button class="hr" data-slot="${h}" style="top:${h*HP}px" aria-label="Új esemény ${h}:00-kor"><span>${h?String(h).padStart(2,'0')+':00':''}</span></button>`).join('');
- const blocks=lay.map(it=>{const e=it.e,h=Math.max((it.t-it.s)/60*HP-2,22);return `<button class="evb ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" style="--c:${PRI[e.pri][1]};top:${it.s/60*HP+1}px;height:${h}px;left:calc(52px + (100% - 54px) * ${it.c} / ${it.n});width:calc((100% - 54px) / ${it.n} - 3px)"><b>${esc(e.title)}</b>${h>34?`<span>${esc(e.time)}–${esc(evEnd(e))}${e.pri==='urg'?' · Sürgős':''}</span>`:''}</button>`}).join('');
+ const blocks=lay.map(it=>{const e=it.e,h=Math.max((it.t-it.s)/60*HP-2,22);return `<button class="evb ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" style="--c:${evCol(e)};top:${it.s/60*HP+1}px;height:${h}px;left:calc(52px + (100% - 54px) * ${it.c} / ${it.n});width:calc((100% - 54px) / ${it.n} - 3px)"><b>${esc(e.title)}</b>${h>34?`<span>${esc(e.time)}–${esc(evEnd(e))}${e.pri==='urg'?' · Sürgős':''}</span>`:''}</button>`}).join('');
  const now=calSel===td?`<div class="now" style="top:${mins(nowHM())/60*HP}px"></div>`:'';
  const ttl=new Date(dn(calSel)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',month:'long',day:'numeric',weekday:'long'});
  return `<div class="dtop" id="dtop"><div class="wk"><button class="nb" data-dd="-7" aria-label="Előző hét">${I(P.left)}</button>${strip}<button class="nb" data-dd="7" aria-label="Következő hét">${I(P.right)}</button></div>
  <div class="dh"><b>${esc(ttl)}</b>${calSel!==td?`<button class="btn g s" data-act="caltoday">Ma</button>`:`<span>${es.length} tétel</span>`}</div>
- ${allDay.length?`<div class="ad"><span>Egész nap</span>${allDay.map(e=>`<button data-act="evopen" data-id="${esc(e.id)}" class="${e.done?'dn':''}" style="--c:${PRI[e.pri][1]}">${esc(e.title)}</button>`).join('')}</div>`:''}
+ ${allDay.length?`<div class="ad"><span>Egész nap</span>${allDay.map(e=>`<button data-act="evopen" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" class="${e.done?'dn':''}" style="--c:${evCol(e)}">${esc(e.title)}</button>`).join('')}</div>`:''}
  </div><div class="tl" id="tl" style="height:${24*HP}px">${hours}${blocks}${now}</div>
  <p class="note">Koppints egy üres órára új eseményhez, húzd oldalra a lapot a következő vagy előző napért.</p>`}
-function schedH(){const td=today();const m=byDay();const days=Object.keys(m).filter(d=>d>=td).sort().slice(0,40);
+function weekH(){const td=today();const ws=dn(calSel)-wdi(calSel);const days=Array.from({length:7},(_,i)=>dsFromDn(ws+i));const m=byDay(days[0],days[6]);
+ const ttl=new Date(dn(days[3])*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',year:'numeric',month:'long'});
+ const head=days.map((ds,i)=>`<button class="wh ${ds===td?'td':''}" data-day="${ds}"><span>${WD[i]}</span><b>${+ds.slice(8)}</b></button>`).join('');
+ const hasAd=days.some(ds=>(m[ds]||[]).some(e=>!e.time));
+ const ad=days.map(ds=>`<div class="wad">${(m[ds]||[]).filter(e=>!e.time).map(e=>`<button data-act="evopen" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" class="${e.done?'dn':''}" style="--c:${evCol(e)}">${esc(e.title)}</button>`).join('')}</div>`).join('');
+ const hours=Array.from({length:24},(_,h)=>`<button class="hr" data-wslot="${h}" style="top:${h*HP}px" aria-label="Új esemény ${h}:00-kor"><span>${h?p2(h)+':00':''}</span></button>`).join('');
+ const cols=Array.from({length:7},(_,i)=>`<i class="wcol" style="left:calc(44px + (100% - 44px) * ${i/7})"></i>`).join('');
+ const blocks=days.map((ds,i)=>layoutDay((m[ds]||[]).filter(e=>e.time)).map(it=>{const e=it.e,h=Math.max((it.t-it.s)/60*HP-2,20);
+  return `<button class="evb wkb ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" style="--c:${evCol(e)};top:${it.s/60*HP+1}px;height:${h}px;left:calc(45px + (100% - 44px) * ${(i+it.c/it.n)/7});width:calc((100% - 44px) / ${7*it.n} - 2px)"><b>${esc(e.title)}</b>${h>40?`<span>${esc(e.time)}</span>`:''}</button>`}).join('')).join('');
+ const ti=days.indexOf(td);const now=ti>=0?`<div class="now" style="top:${mins(nowHM())/60*HP}px;left:calc(44px + (100% - 44px) * ${ti/7});right:auto;width:calc((100% - 44px) / 7)"></div>`:'';
+ return `<div class="dtop" id="dtop"><div class="calh wkh"><button class="nb" data-dd="-7" aria-label="Előző hét">${I(P.left)}</button><b>${esc(ttl)}</b>${days.includes(td)?'':`<button class="btn g s" data-act="caltoday">Ma</button>`}<button class="nb" data-dd="7" aria-label="Következő hét">${I(P.right)}</button></div>
+ <div class="wgrid"><span></span>${head}</div>${hasAd?`<div class="wgrid wadr"><span class="wadl">Egész nap</span>${ad}</div>`:''}</div>
+ <div class="tl wkt" id="tl" style="height:${24*HP}px">${hours}${cols}${blocks}${now}</div>
+ <p class="note">Koppints egy üres helyre új eseményhez, húzd oldalra a következő vagy előző hétért.</p>`}
+function schedH(){const td=today();const m=byDay(td,addDays(td,180));const days=Object.keys(m).filter(d=>d>=td).sort().slice(0,40);
  if(!days.length)return `<p class="empty">Nincs közelgő esemény. A + gombbal adhatsz hozzá.</p>`;let lastM='';
  return days.map(d=>{const mo=new Date(dn(d)*864e5).toLocaleDateString('hu-HU',{timeZone:'UTC',year:'numeric',month:'long'});const mh=mo!==lastM?`<p class="smh">${esc(mo)}</p>`:'';lastM=mo;
-  return mh+`<div class="sd ${d===td?'td':''}"><button class="sdd" data-day="${d}">${esc(wdName(d))}<b>${+d.slice(8)}</b></button><div>${m[d].map(e=>`<button class="sde ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" style="--c:${PRI[e.pri][1]}"><b>${esc(e.title)}</b><span>${e.time?esc(e.time)+'–'+esc(evEnd(e)):'Egész nap'} · ${e.type==='task'?'Feladat':'Esemény'} · ${PRI[e.pri][0]}</span></button>`).join('')}</div></div>`}).join('')}
+  return mh+`<div class="sd ${d===td?'td':''}"><button class="sdd" data-day="${d}">${esc(wdName(d))}<b>${+d.slice(8)}</b></button><div>${m[d].map(e=>`<button class="sde ${e.done?'dn':''}" data-act="evopen" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" style="--c:${evCol(e)}"><b>${esc(e.title)}</b><span>${e.time?esc(e.time)+'–'+esc(evEnd(e)):'Egész nap'} · ${e.type==='task'?'Feladat':'Esemény'} · ${(PRI[e.pri]||PRI.mid)[0]}${isRec(e)?' · ↻':''}${e.loc?' · '+esc(e.loc):''}</span></button>`).join('')}</div></div>`}).join('')}
 function notifH(){const perm=('Notification' in window)?Notification.permission:'na';if(perm==='granted')return '';
  return `<div class="card notif"><span class="av">${I(P.bell)}</span><span class="mid"><b>Értesítések</b>${perm==='default'?'Engedélyezd, hogy jelezzek az emlékeztetőknél.':'Nyitott appnál jelzek; telefonos emlékeztetőhöz mentsd az eseményt a telefon naptárába.'}</span>${perm==='default'?`<button class="btn g s" data-act="perm">Engedély</button>`:''}</div>`}
 function vCal(){const td=today();
@@ -576,10 +636,10 @@ function vCal(){const td=today();
   +(doneL.length?`<div class="sh"><h2>Kész</h2><span>legutóbbiak</span></div><div class="card" style="padding:4px 16px">${doneL.map(e=>evRow(e,1)).join('')}</div>`:'')
   +(!allOpen.length&&!overdue.length&&!doneL.length?`<p class="empty">Nincs nyitott teendő. A + gombbal adhatsz hozzá.</p>`:'');
  const n=overdue.length+allOpen.length;
- const body=sub.cal==='day'?dayH():sub.cal==='sched'?schedH():sub.cal==='tasks'?TK():monthH();
- return header()+`<h1 class="t">Naptár</h1>`+subsH('cal',[['month','Hónap'],['day','Nap'],['sched','Ütemterv'],['tasks',`Teendők${n?' · '+n:''}`]])+calBar()+body+`<p class="note">Minden időpont budapesti idő szerint (${esc(nowHM())}).</p>`}
+ const body=sub.cal==='week'?weekH():sub.cal==='day'?dayH():sub.cal==='sched'?schedH():sub.cal==='tasks'?TK():monthH();
+ return header()+`<h1 class="t">Naptár</h1>`+subsH('cal',[['month','Hónap'],['week','Hét'],['day','Nap'],['sched','Ütemterv'],['tasks',`Teendők${n?' · '+n:''}`]])+calBar()+body+`<p class="note">Minden időpont budapesti idő szerint (${esc(nowHM())}).</p>`}
 function calDay(ds,view){calSel=ds;calY=+ds.slice(0,4);calM=+ds.slice(5,7)-1;if(view)sub.cal=view;calScroll=true;render()}
-function evRow(e,showDate){return `<div class="ev ${e.done?'done':''}"><span class="tm">${showDate?esc(dRel(e.date)):(e.time?esc(e.time):'Egész nap')}</span><span class="pr" style="background:${PRI[e.pri][1]}"></span><button class="mid" data-act="evopen" data-id="${esc(e.id)}" style="text-align:left"><b>${esc(e.title)}</b><span>${e.type==='task'?'Feladat':'Esemény'} · ${PRI[e.pri]?PRI[e.pri][0]:''}${e.gid?' · Google':''}${showDate&&e.time?' · '+esc(e.time):''}${e.rem!=='none'?' · '+I(P.bell,'ic" style="width:12px;height:12px;display:inline;vertical-align:-1px'):''}</span></button><button class="ck ${e.done?'on':''}" data-act="evdone" data-id="${esc(e.id)}" aria-label="Kész">${I(P.check)}</button></div>`}
+function evRow(e,showDate){return `<div class="ev ${e.done?'done':''}"><span class="tm">${showDate?esc(dRel(e.date)):(e.time?esc(e.time):'Egész nap')}</span><span class="pr" style="background:${evCol(e)}"></span><button class="mid" data-act="evopen" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" style="text-align:left"><b>${esc(e.title)}</b><span>${e.type==='task'?'Feladat':'Esemény'} · ${(PRI[e.pri]||PRI.mid)[0]}${isRec(e)?' · ↻':''}${e.gid?' · Google':''}${showDate&&e.time?' · '+esc(e.time):''}${e.rem!=='none'?' · '+I(P.bell,'ic" style="width:12px;height:12px;display:inline;vertical-align:-1px'):''}</span></button><button class="ck ${e.done?'on':''}" data-act="evdone" data-id="${esc(e.id)}" data-od="${esc(e.od||'')}" aria-label="Kész">${I(P.check)}</button></div>`}
 
 /* ---------- personal / drive ---------- */
 const FOLDERS=[['1E4SngDKDt8Untmcj5oMmt-Uw4PQHufds','Op Personal Brand'],['114O-lIMoO5ppeZbFXrE4zkrTiCvppwnP','Photo'],['1MNite1esdr39i3x9frgJRXow1-3cW2WZ','Work']];
@@ -588,7 +648,7 @@ const DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googlea
 let media=[],mState='init',mErr='',upl=null,upTarget=FOLDERS[0][0];const thumbs={},fulls={},tLoading={};
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let gTok=null,gExp=0,persisted=false;
-const DEF_CID='__CID__';const gcid=()=>ls('mono.gcid')||(DEF_CID.indexOf('__')<0?DEF_CID:'');
+const DEF_CID='351791809678-f6iu2klvm11djc504mlgvg86l43pl407.apps.googleusercontent.com';const gcid=()=>ls('mono.gcid')||(DEF_CID.indexOf('__')<0?DEF_CID:'');
 const gOk=()=>!!gTok&&Date.now()<gExp;
 const whenStr=t=>new Date(t).toLocaleString('hu-HU',{timeZone:TZ,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function syncLine(msg){const sy=$('#sync');if(!sy)return;const bk=+ls('mono.bkdone');sy.textContent=msg||('Mentve ezen a telefonon'+(bk?' · Drive-mentés: '+whenStr(bk):gcid()?' · Drive-mentéshez csatlakozz a Personal fülön':''))}
@@ -602,13 +662,16 @@ function gAuth(scope,hintKey,flagKey){return new Promise((ok,no)=>{const id=gcid
   error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'A belépés megszakadt.':'A belépési ablak nem nyílt meg. Engedélyezd a felugró ablakokat.'))}).requestAccessToken({prompt:ls(flagKey)?'':'select_account consent'})}catch(e){no(e)}})}
 async function gConnect(){const r=await gAuth('https://www.googleapis.com/auth/drive','mono.dhint','mono.gok');gTok=r.t;gExp=r.e;
  try{const u=await (await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+gTok}})).json();if(u&&u.user&&u.user.emailAddress)lsSet('mono.dhint',u.user.emailAddress)}catch(e){}}
-/* ---------- google calendar (two-way) ---------- */
-const CAPI='https://www.googleapis.com/calendar/v3/calendars/primary/events';
+/* ---------- google calendar (two-way, all calendars) ---------- */
+const GAPI='https://www.googleapis.com/calendar/v3';
+const CAPI=c=>`${GAPI}/calendars/${encodeURIComponent(c||'primary')}/events`;
 let cTok=null,cExp=0,cSyncing=false,cErr='',cT=null;
 const cOk=()=>!!cTok&&Date.now()<cExp;
-const rpCal=()=>{if(tab==='cal'||tab==='home')render();if(sheetSpec&&sheetSpec.kind==='set')openSheet('set')};
-async function connectCal(){try{const r=await gAuth('https://www.googleapis.com/auth/calendar.events','mono.chint','mono.cok');cTok=r.t;cExp=r.e;lsSet('mono.cok',1);
- toast('Google Naptár összekötve','Az eseményeid szinkronizálódnak.');await calSync()}
+const cals=()=>{try{return JSON.parse(ls('mono.cals')||'[]')}catch(e){return[]}};
+const calById=id=>cals().find(c=>c.id===id);
+const rpCal=()=>{if(tab==='cal'||tab==='home')render();if(sheetSpec&&(sheetSpec.kind==='set'||sheetSpec.kind==='calv'))openSheet(sheetSpec.kind)};
+async function connectCal(){try{const r=await gAuth('https://www.googleapis.com/auth/calendar','mono.chint','mono.cok');cTok=r.t;cExp=r.e;lsSet('mono.cok',1);
+ toast('Google Naptár összekötve','Az összes naptárad szinkronizálódik.');await calSync()}
  catch(e){toast('Nem sikerült összekötni',e.message||String(e));rpCal()}}
 async function cfetch(url,opt={}){if(!cOk()){cTok=null;throw new Error('A Naptár-kapcsolat lejárt, csatlakozz újra.')}
  const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',...(opt.headers||{}),Authorization:'Bearer '+cTok}});
@@ -616,39 +679,62 @@ async function cfetch(url,opt={}){if(!cOk()){cTok=null;throw new Error('A Naptá
  if(r.status===404||r.status===410)return null;
  if(!r.ok){let t='';try{t=(await r.json()).error.message}catch(e){}throw new Error('Naptár hiba: '+(t||r.status))}
  return r.status===204?null:r.json()}
-const cRange=()=>[addDays(today(),-60),addDays(today(),400)];
-function gToLocal(g,o){const s=g.start||{},en=g.end||{};let date,time='',end='';
- if(s.date){date=s.date}else{const st=bp(new Date(s.dateTime)),et=bp(new Date(en.dateTime||s.dateTime));date=`${st.year}-${st.month}-${st.day}`;time=`${st.hour}:${st.minute}`;end=`${et.year}-${et.month}-${et.day}`===date?`${et.hour}:${et.minute}`:''}
- return{...(o||{}),id:o?o.id:'g_'+g.id,gid:g.id,gup:g.updated||'',title:g.summary||'(nincs cím)',type:o?o.type:'event',date,time,end,
-  pri:o&&o.pri?o.pri:'mid',rem:o&&o.rem?o.rem:'none',note:g.description||'',done:o?!!o.done:false,at:o?o.at:Date.now(),dirty:false}}
-function localToG(e){const b={summary:e.title,description:e.note||''};
- if(e.time){b.start={dateTime:`${e.date}T${e.time}:00`,timeZone:TZ};b.end={dateTime:`${e.date}T${evEnd(e)}:00`,timeZone:TZ}}
- else{b.start={date:e.date};b.end={date:addDays(e.date,1)}}return b}
+const cRange=()=>[addDays(today(),-90),addDays(today(),400)];
+function gDate(t){if(!t)return{d:'',t:''};if(t.date)return{d:t.date,t:''};const x=bp(new Date(t.dateTime));return{d:`${x.year}-${x.month}-${x.day}`,t:`${x.hour}:${x.minute}`}}
+function gToLocal(g,o,cal){const s0=gDate(g.start),en=gDate(g.end||g.start);let date=s0.d,time=s0.t,end='',edate='';
+ if(!time){const last=addDays(en.d||date,-1);if(last>date)edate=last}
+ else if(en.d>date){if(en.d===addDays(date,1)&&en.t==='00:00')end='23:59';else{edate=en.d;end=en.t}}else end=en.t;
+ return{...(o||{}),id:o?o.id:'g_'+g.id,gid:g.id,gup:g.updated||'',grec:g.recurringEventId||'',god:g.originalStartTime?gDate(g.originalStartTime).d:'',cal:cal.id,ccol:cal.bg||'',ro:!cal.w,
+  title:g.summary||'(nincs cím)',type:o?o.type:'event',date,time,end,edate,rec:'none',until:'',ex:[],gx:[],
+  col:g.colorId||'',loc:g.location||'',pri:o&&o.pri?o.pri:'mid',rem:o&&o.rem?o.rem:'none',note:g.description||'',done:o?!!o.done:false,at:o?o.at:Date.now(),dirty:false}}
+const BYD=['MO','TU','WE','TH','FR','SA','SU'];
+function rrule(e){if(!isRecL(e))return null;const d=+e.date.slice(8);
+ let r='RRULE:FREQ='+(e.rec==='daily'?'DAILY':e.rec==='weekly'?'WEEKLY;BYDAY='+BYD[wdi(e.date)]:e.rec==='weekdays'?'WEEKLY;BYDAY=MO,TU,WE,TH,FR':e.rec==='monthly'?'MONTHLY;BYMONTHDAY='+d:'YEARLY');
+ if(e.until)r+=';UNTIL='+(e.time?bpToDate(e.until,'23:59').toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''):e.until.replace(/-/g,''));
+ const L=[r];(e.ex||[]).forEach(x=>L.push(e.time?`EXDATE;TZID=${TZ}:${x.replace(/-/g,'')}T${e.time.replace(':','')}00`:`EXDATE;VALUE=DATE:${x.replace(/-/g,'')}`));return L}
+function localToG(e){const b={summary:e.title,description:e.note||'',location:e.loc||'',colorId:e.col||null};const ed=e.edate&&e.edate>e.date?e.edate:e.date;
+ if(e.time){b.start={dateTime:`${e.date}T${e.time}:00`,timeZone:TZ};b.end={dateTime:`${ed}T${ed===e.date?evEnd(e):(e.end||e.time)}:00`,timeZone:TZ}}
+ else{b.start={date:e.date};b.end={date:addDays(ed,1)}}
+ if(!e.grec){const r=rrule(e);if(r)b.recurrence=r;else if(e.gid)b.recurrence=null}
+ if(!e.gid&&!b.colorId)delete b.colorId;if(!e.gid&&!b.recurrence)delete b.recurrence;return b}
 function schedCal(){clearTimeout(cT);cT=setTimeout(calSync,1200)}
-function queueGDel(gid){let d=[];try{d=JSON.parse(ls('mono.gdel')||'[]')}catch(e){}if(!d.includes(gid))d.push(gid);lsSet('mono.gdel',JSON.stringify(d))}
+const gops=()=>{try{return JSON.parse(ls('mono.gops')||'[]')}catch(e){return[]}};
+function queueOp(op){const L=gops();L.push(op);lsSet('mono.gops',JSON.stringify(L));schedCal()}
 async function calSync(){if(!cOk()||cSyncing)return;cSyncing=true;cErr='';rpCal();
- try{let dels=[];try{dels=JSON.parse(ls('mono.gdel')||'[]')}catch(e){}
-  for(const gid of [...dels]){await cfetch(`${CAPI}/${encodeURIComponent(gid)}`,{method:'DELETE'});dels=dels.filter(x=>x!==gid);lsSet('mono.gdel',JSON.stringify(dels))}
-  for(const e of S.ev.filter(x=>!x.gid||x.dirty)){if(!e.title||!/^\d{4}-\d\d-\d\d$/.test(e.date||''))continue;
-   const body=JSON.stringify(localToG(e));
-   let g=e.gid?await cfetch(`${CAPI}/${encodeURIComponent(e.gid)}`,{method:'PATCH',body}):null;
-   if(!g)g=await cfetch(CAPI,{method:'POST',body});
-   const cur=S.ev.find(x=>x.id===e.id);if(cur&&g){cur.gid=g.id;cur.gup=g.updated||'';cur.dirty=false}}
+ try{
+  const cl=await cfetch(`${GAPI}/users/me/calendarList?maxResults=250`);
+  if(cl&&cl.items){const L=cl.items.filter(c=>!c.deleted).map(c=>({id:c.id,name:c.summaryOverride||c.summary||c.id,bg:c.backgroundColor||'',p:!!c.primary,w:c.accessRole==='owner'||c.accessRole==='writer'}));
+   L.sort((x,y)=>(y.p-x.p)||(y.w-x.w)||x.name.localeCompare(y.name,'hu'));lsSet('mono.cals',JSON.stringify(L));const pr=L.find(c=>c.p);if(pr&&/@/.test(pr.id))lsSet('mono.chint',pr.id)}
+  const CL=cals();const prim=(CL.find(c=>c.p)||{id:'primary'}).id;
+  let ops=gops();while(ops.length){const op=ops[0];await cfetch(`${CAPI(op.cal||prim)}/${encodeURIComponent(op.gid)}`,{method:op.m,body:op.body?JSON.stringify(op.body):undefined});ops=ops.slice(1);lsSet('mono.gops',JSON.stringify(ops))}
+  for(const e of S.ev.filter(x=>(!x.gid||x.dirty)&&!x.ro)){if(!e.title||!/^\d{4}-\d\d-\d\d$/.test(e.date||''))continue;
+   const cal=e.cal||prim;const body=localToG(e);
+   let g=e.gid?await cfetch(`${CAPI(cal)}/${encodeURIComponent(e.gid)}`,{method:'PATCH',body:JSON.stringify(body)}):null;
+   if(!g&&!e.grec){const b2=localToG({...e,gid:''});g=await cfetch(CAPI(cal),{method:'POST',body:JSON.stringify(b2)})}
+   const cur=S.ev.find(x=>x.id===e.id);if(cur&&g){const ci=CL.find(c=>c.id===cal);Object.assign(cur,{gid:g.id,gup:g.updated||'',cal,dirty:false,gx:[],ccol:ci?ci.bg:cur.ccol||''})}}
   saveLocal();
   const [a,b]=cRange();const tMin=bpToDate(a,'00:00').toISOString(),tMax=bpToDate(b,'23:59').toISOString();
-  let items=[],pt='',cal='';
-  do{const j=await cfetch(`${CAPI}?singleEvents=true&orderBy=startTime&maxResults=2500&timeMin=${encodeURIComponent(tMin)}&timeMax=${encodeURIComponent(tMax)}${pt?'&pageToken='+encodeURIComponent(pt):''}`);
-   if(!j)break;cal=cal||j.summary||'';items=items.concat(j.items||[]);pt=j.nextPageToken||''}while(pt);
-  if(/@/.test(cal))lsSet('mono.chint',cal);
-  const seenG=new Set();
-  items.forEach(g=>{if(g.status==='cancelled'||!g.start)return;seenG.add(g.id);const o=S.ev.find(x=>x.gid===g.id);if(o&&(o.dirty||o.gup===g.updated))return;const n=gToLocal(g,o);if(o)Object.assign(o,n);else S.ev.push(n)});
-  S.ev=S.ev.filter(e=>!e.gid||e.dirty||seenG.has(e.gid)||e.date<a||e.date>b);
+  const masters=new Map(S.ev.filter(e=>e.gid&&isRecL(e)).map(e=>[e.gid,e]));const same=new Map();const seenG=new Set();
+  for(const cal of CL){let pt='';
+   do{const j=await cfetch(`${CAPI(cal.id)}?singleEvents=true&maxResults=2500&timeMin=${encodeURIComponent(tMin)}&timeMax=${encodeURIComponent(tMax)}${pt?'&pageToken='+encodeURIComponent(pt):''}`);if(!j)break;
+    (j.items||[]).forEach(g=>{if(g.status==='cancelled'||!g.start)return;
+     const m=g.recurringEventId&&masters.get(g.recurringEventId);
+     if(m){if(!same.has(m.gid))same.set(m.gid,new Set());if(m.dirty)return;const n=gToLocal(g,null,cal);const od=n.god||n.date;
+      if(n.date===od&&n.time===(m.time||'')&&n.title===m.title&&(n.note||'')===(m.note||'')&&(n.col||'')===(m.col||'')&&(n.loc||'')===(m.loc||'')){same.get(m.gid).add(od);return}}
+     seenG.add(g.id);const o=S.ev.find(x=>x.gid===g.id);if(o&&(o.dirty||o.gup===g.updated))return;
+     const n=gToLocal(g,o,cal);if(o)Object.assign(o,n);else S.ev.push(n)});
+    pt=j.nextPageToken||''}while(pt)}
+  for(const m of masters.values()){if(m.dirty)continue;const so=same.get(m.gid);
+   if(!so){if(m.date<=b&&!(m.until&&m.until<a))S.ev=S.ev.filter(x=>x!==m);continue}
+   m.gx=recDates({...m,gx:[]},a,b).filter(d=>!so.has(d))}
+  S.ev=S.ev.filter(e=>!e.gid||e.dirty||isRecL(e)||seenG.has(e.gid)||e.date<a||e.date>b);
   saveLocal();lsSet('mono.csync',Date.now())}
  catch(e){cErr=e.message||String(e)}
  finally{cSyncing=false;rpCal()}}
-function calBar(){if(!gcid())return'';const t=+ls('mono.csync');
- if(cOk())return `<div class="card gbar"><span class="gdot on"></span><span class="mid"><b>Google Naptár</b><span>${cSyncing?'Szinkronizálás…':cErr?esc(cErr):'Szinkronizálva'+(t?' · '+esc(whenStr(t)):'')}</span></span><button class="btn g s" data-act="calsync">Frissítés</button></div>`;
- return `<div class="card gbar"><span class="gdot"></span><span class="mid"><b>Google Naptár</b><span>${ls('mono.cok')?'A kapcsolat lejárt'+(t?' · utolsó szinkron: '+esc(whenStr(t)):''):'Nincs összekötve'}</span></span><button class="btn p s" data-act="calconn">${ls('mono.cok')?'Újracsatlakozás':'Összekötés'}</button></div>`}
+function calBar(){if(!gcid())return'';const t=+ls('mono.csync');const nc=cals().length;
+ const btn=`<button class="btn g s" data-act="calv">Naptárak</button>`;
+ if(cOk())return `<div class="card gbar"><span class="gdot on"></span><span class="mid"><b>Google Naptár</b><span>${cSyncing?'Szinkronizálás…':cErr?esc(cErr):'Szinkronizálva'+(nc?' · '+nc+' naptár':'')+(t?' · '+esc(whenStr(t)):'')}</span></span>${btn}<button class="btn g s" data-act="calsync" aria-label="Frissítés">${I(P.subs)}</button></div>`;
+ return `<div class="card gbar"><span class="gdot"></span><span class="mid"><b>Google Naptár</b><span>${ls('mono.cok')?'A kapcsolat lejárt'+(t?' · utolsó szinkron: '+esc(whenStr(t)):''):'Nincs összekötve'}</span></span>${nc?btn:''}<button class="btn p s" data-act="calconn">${ls('mono.cok')?'Újracsatlakozás':'Összekötés'}</button></div>`}
 setInterval(()=>{if(cOk())calSync()},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cOk())calSync()});
 async function connectDrive(){try{await gConnect();lsSet('mono.gok',1);toast('Drive csatlakoztatva','Képek, videók és automatikus mentés aktív.');await syncFromDrive();loadMedia()}
@@ -715,7 +801,7 @@ function render(){const v={home:vHome,fin:vFin,gym:vGym,cal:vCal,per:vPer};for(c
  document.querySelectorAll('.view').forEach(x=>x.dataset.dirty='1');$('#v-'+tab).dataset.dirty='0';
  if(tab==='per')wireThumbs();
  if(sheetSpec&&sheetSpec.kind==='exd')refreshExd();
- if(tab==='cal'&&sub.cal==='day'&&calScroll){calScroll=false;requestAnimationFrame(()=>{const tl=$('#tl');if(!tl)return;const h=calSel===today()?Math.max(0,+bp().hour-1):7;const dt=$('#dtop');window.scrollTo({top:tl.getBoundingClientRect().top+window.scrollY+h*HP-(dt?dt.offsetHeight:0)-24})})}}
+ if(tab==='cal'&&(sub.cal==='day'||sub.cal==='week')&&calScroll){calScroll=false;requestAnimationFrame(()=>{const tl=$('#tl');if(!tl)return;const h=calSel===today()?Math.max(0,+bp().hour-1):7;const dt=$('#dtop');window.scrollTo({top:tl.getBoundingClientRect().top+window.scrollY+h*HP-(dt?dt.offsetHeight:0)-24})})}}
 function go(t){tab=t;if(t==='cal')calScroll=true;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo({top:0})}
 
 /* ---------- sheets ---------- */
@@ -761,16 +847,29 @@ const SH={
   <div class="f"><label for="g_saved">Már megvan (Ft)</label><input class="in" id="g_saved" inputmode="numeric" placeholder="0" value="${g.saved?nf.format(g.saved):''}"></div></div>
   <div class="f"><label for="g_deadline">Határidő (opcionális)</label><input class="in" type="date" id="g_deadline" value="${esc(g.deadline)}"></div>
   <div class="acts">${id?`<button class="btn d" data-act="gldel" data-id="${esc(id)}">${I(P.trash)}</button>`:''}<button class="btn ${id?'g':'p'}" data-act="glsave" data-id="${esc(id||'')}">${id?'Beállítások mentése':'Cél létrehozása'}</button></div>`},
- ev(arg){const pre=arg&&typeof arg==='object'?arg:{};const id=typeof arg==='string'&&S.ev.some(x=>x.id===arg)?arg:'';const e=S.ev.find(x=>x.id===id)||{title:'',type:'event',date:pre.date||calSel,time:pre.time||'',end:pre.end||'',pri:'mid',rem:'30',note:''};
-  return `<h3>${id?'Szerkesztés':'Új esemény vagy feladat'}</h3>
+ ev(arg){const pre=arg&&typeof arg==='object'?arg:{};const id=typeof arg==='string'&&S.ev.some(x=>x.id===arg)?arg:'';
+  const e=S.ev.find(x=>x.id===id)||{title:'',type:'event',date:pre.date||calSel,time:pre.time||'',end:pre.end||'',pri:'mid',rem:'30',note:'',rec:'none',until:'',col:'',loc:'',cal:'',edate:''};
+  const od=id&&evOd&&isRec(e)?evOd:'';const span=e.edate&&e.edate>e.date?dn(e.edate)-dn(e.date):0;const sd=od||e.date,sed=span?addDays(sd,span):'';
+  const CL=cals().filter(c=>c.w);const ro=!!e.ro;const curCal=e.cal||(CL.find(c=>c.p)||{}).id||'';
+  const recs=['none','daily','weekly','weekdays','monthly','yearly'];
+  return `<h3>${ro?esc(e.title):id?'Szerkesztés':'Új esemény vagy feladat'}</h3>
+  ${ro?`<p class="note" style="margin-top:-8px">Csak olvasható naptár: ${esc((calById(e.cal)||{}).name||'Google')}. ${esc(sd)}${e.time?' · '+esc(e.time)+'–'+esc(evEnd(e)):''}</p>`:''}
+  ${od?`<div class="f"><label>Ismétlődő esemény</label>${segH('e_scope',[['one','Csak ez az alkalom'],['all','Minden alkalom']],'one')}</div>`:''}
   <div class="f">${segH('e_type',[['event','Esemény'],['task','Feladat']],e.type)}</div>
-  <div class="f"><label for="e_title">Cím</label><input class="in" id="e_title" placeholder="Mi a teendő?" value="${esc(e.title)}" autocomplete="off"></div>
-  <div class="two"><div class="f"><label for="e_date">Nap</label><input class="in" type="date" id="e_date" value="${esc(e.date)}"></div><div class="f"><label for="e_time">Kezdés (Budapest)</label><input class="in" type="time" id="e_time" value="${esc(e.time)}"></div></div>
-  <div class="two"><div class="f"><label for="e_end">Befejezés</label><input class="in" type="time" id="e_end" value="${esc(e.time?evEnd(e):e.end||'')}"></div><div class="f" style="display:flex;align-items:flex-end"><p class="note" style="margin:0 0 6px">Kezdés nélkül egész napos.</p></div></div>
-  <div class="f"><label>Sürgősség</label>${segH('e_pri',Object.entries(PRI).map(([k,v])=>[k,v[0]]),e.pri)}</div>
+  <div class="f"><label for="e_title">Cím</label><input class="in" id="e_title" placeholder="Cím hozzáadása" value="${esc(e.title)}" autocomplete="off"></div>
+  <div class="two"><div class="f"><label for="e_date">Kezdő nap</label><input class="in" type="date" id="e_date" value="${esc(sd)}"></div><div class="f"><label for="e_time">Kezdés (Budapest)</label><input class="in" type="time" id="e_time" value="${esc(e.time)}"></div></div>
+  <div class="two"><div class="f"><label for="e_edate">Utolsó nap</label><input class="in" type="date" id="e_edate" value="${esc(sed)}"></div><div class="f"><label for="e_end">Befejezés</label><input class="in" type="time" id="e_end" value="${esc(e.time?evEnd(e):e.end||'')}"></div></div>
+  <p class="note" style="margin:-4px 0 12px">Kezdési idő nélkül egész napos. Utolsó napot csak több napos eseményhez adj meg.</p>
+  ${e.grec?`<div class="f"><label>Ismétlődés</label><p class="note" style="margin:4px 0 0">Ismétlődő Google-esemény</p><input type="hidden" id="e_rec" value="none"></div>`:`<div class="two"><div class="f"><label for="e_rec">Ismétlődés</label><select class="in" id="e_rec">${recs.map(r=>`<option value="${r}" ${r===(e.rec||'none')?'selected':''}>${esc(recLabel(r,sd))}</option>`).join('')}</select></div><div class="f"><label for="e_until">Ismétlés vége</label><input class="in" type="date" id="e_until" value="${esc(e.until||'')}"></div></div>`}
+  <div class="f"><label>Szín</label><div class="colp" id="colbox"><button type="button" data-col="" class="${!e.col?'on':''}" style="--c:${evCol({...e,col:''})}" aria-label="Alapszín" title="Alapszín"></button>${Object.entries(GCOL).map(([k,[n,c]])=>`<button type="button" data-col="${k}" class="${e.col===k?'on':''}" style="--c:${c}" aria-label="${n}" title="${n}"></button>`).join('')}</div><input type="hidden" id="e_col" value="${esc(e.col||'')}"></div>
+  ${CL.length>1&&!e.grec?`<div class="f"><label for="e_cal">Naptár</label><select class="in" id="e_cal">${CL.map(c=>`<option value="${esc(c.id)}" ${c.id===curCal?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`:''}
+  <div class="f"><label for="e_loc">Helyszín</label><input class="in" id="e_loc" placeholder="Helyszín hozzáadása" value="${esc(e.loc||'')}" autocomplete="off"></div>
+  <div class="f"><label>Sürgősség</label>${segH('e_pri',Object.entries(PRI).map(([k,v])=>[k,v[0]]),e.pri||'mid')}</div>
   <div class="f"><label for="e_rem">Értesítés</label><select class="in" id="e_rem">${REM.map(([v,l])=>`<option value="${v}" ${v===e.rem?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="f"><label for="e_note">Jegyzet</label><textarea class="in" id="e_note" placeholder="Részletek, helyszín…">${esc(e.note)}</textarea></div>
-  <div class="acts">${id?`<button class="btn d" data-act="evdel" data-id="${esc(id)}">${I(P.trash)}</button>`:''}<button class="btn g" data-act="ics" data-id="${esc(id)}">${I(P.dl)}Telefon naptár</button><button class="btn p" data-act="evsave" data-id="${esc(id)}">Mentés</button></div>`}
+  <div class="f"><label for="e_note">Leírás</label><textarea class="in" id="e_note" placeholder="Részletek…">${esc(e.note)}</textarea></div>
+  ${ro?'':`<div class="acts">${id?`<button class="btn d" data-act="evdel" data-id="${esc(id)}" aria-label="Törlés">${I(P.trash)}</button>`:''}<button class="btn g" data-act="ics" data-id="${esc(id)}">${I(P.dl)}Telefonra</button><button class="btn p" data-act="evsave" data-id="${esc(id)}">Mentés</button></div>`}`},
+ calv(){const CL=cals(),hid=hiddenCals();return `<h3>Naptárak</h3>${CL.length?`<div class="card" style="padding:2px 16px">${CL.map(c=>`<button class="calrow" data-calv="${esc(c.id)}"><i class="${hid.has(c.id)?'off':''}" style="background:${esc(c.bg||'#9a9da4')}">${hid.has(c.id)?'':I(P.check)}</i><span><b>${esc(c.name)}</b><small>${c.p?'Fő naptár':c.w?'Szerkeszthető':'Csak olvasható'}</small></span></button>`).join('')}</div>`:`<p class="empty">Kösd össze a Google Naptárat, és itt látod az összes naptáradat.</p>`}
+  <p class="note">Kapcsold ki azt a naptárat, amelyiket nem akarod látni, ugyanúgy, mint a Google Naptár oldalsávjában.</p>`},
 };
 const sugH=m=>(SUG[m]||[]).map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join('');
 function refreshExd(){const box=$('#exd');if(!box)return;const e=S.ex.find(x=>x.id===sheetSpec.arg);if(!e){closeSheet();return}
@@ -792,11 +891,12 @@ function arm(btn,key){if(armed===key)return true;armed=key;btn.dataset.old=btn.i
 function ics(e){const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const ex=s=>String(s||'').replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Personal//HU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'@personal','DTSTAMP:'+z(new Date())];
  if(e.time){const s=bpToDate(e.date,e.time);L.push('DTSTART:'+z(s),'DTEND:'+z(bpToDate(e.date,evEnd(e))))}else{L.push('DTSTART;VALUE=DATE:'+e.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+addDays(e.date,1).replace(/-/g,''))}
- L.push('SUMMARY:'+ex((e.pri==='urg'?'❗ ':'')+e.title),'DESCRIPTION:'+ex(`${PRI[e.pri][0]} · ${e.type==='task'?'Feladat':'Esemény'}${e.note?'\n'+e.note:''}`),'PRIORITY:'+({urg:1,high:3,mid:5,low:9}[e.pri]));
+ L.push('SUMMARY:'+ex((e.pri==='urg'?'❗ ':'')+e.title),'DESCRIPTION:'+ex(`${(PRI[e.pri]||PRI.mid)[0]} · ${e.type==='task'?'Feladat':'Esemény'}${e.note?'\n'+e.note:''}`),'PRIORITY:'+({urg:1,high:3,mid:5,low:9}[e.pri]));
  if(e.rem!=='none')L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ex(e.title),'TRIGGER:-PT'+(+e.rem)+'M','END:VALARM');
  L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n')}
 function saveIcs(e){const fn=(e.title||'esemeny').replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)+'.ics';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(e)],{type:'text/calendar'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast('Kész','Nyisd meg a fájlt, és add a telefon naptárához.')}
-function evFromForm(id){const o=S.ev.find(x=>x.id===id)||{};return{...o,id:id||uid(),title:val('e_title'),type:val('e_type'),date:val('e_date')||calSel,time:val('e_time'),end:val('e_time')?val('e_end'):'',pri:val('e_pri'),rem:val('e_rem'),note:val('e_note'),done:!!o.done,at:o.at||Date.now()}}
+function evFromForm(id){const o=S.ev.find(x=>x.id===id)||{};const date=val('e_date')||calSel,time=val('e_time');let edate=val('e_edate');if(!edate||edate<=date)edate='';const rec=val('e_rec')||'none';
+ return{...o,id:id||uid(),title:val('e_title'),type:val('e_type'),date,time,end:time?val('e_end'):'',edate,rec,until:rec!=='none'?val('e_until'):'',col:val('e_col'),loc:val('e_loc'),cal:val('e_cal')||o.cal||'',pri:val('e_pri')||'mid',rem:val('e_rem'),note:val('e_note'),done:!!o.done,at:o.at||Date.now()}}
 
 document.addEventListener('click',ev=>{const t=ev.target;
  const nb=t.closest('nav button');if(nb){go(nb.dataset.tab);return}
@@ -814,6 +914,9 @@ document.addEventListener('click',ev=>{const t=ev.target;
  const dd=t.closest('[data-dd]');if(dd){calDay(addDays(calSel,+dd.dataset.dd));return}
  const sl=t.closest('[data-slot]');if(sl){const h=+sl.dataset.slot;openSheet('ev',{date:calSel,time:hm(h*60),end:hm(h*60+60)});return}
  const mo=t.closest('[data-mo]');if(mo){calM+=+mo.dataset.mo;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render();return}
+ const cc=t.closest('[data-col]');if(cc){cc.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===cc));$('#e_col').value=cc.dataset.col;return}
+ const cv=t.closest('[data-calv]');if(cv){const h=hiddenCals(),k=cv.dataset.calv;if(h.has(k))h.delete(k);else h.add(k);lsSet('mono.chide',JSON.stringify([...h]));render();openSheet('calv');return}
+ const wsl=t.closest('[data-wslot]');if(wsl){const r=$('#tl').getBoundingClientRect();const x=ev.clientX-r.left-44;if(x<0)return;const i=Math.max(0,Math.min(6,Math.floor(x/((r.width-44)/7))));const d=addDays(calSel,i-wdi(calSel));const h=+wsl.dataset.wslot;openSheet('ev',{date:d,time:hm(h*60),end:hm(h*60+60)});return}
  const a=t.closest('[data-act]');if(!a)return;const id=a.dataset.id;
  switch(a.dataset.act){
   case 'tx':openSheet('tx',id);break;
@@ -827,10 +930,23 @@ document.addEventListener('click',ev=>{const t=ev.target;
    const exid=sheetSpec.arg;$('#l_kg').value='';$('#l_reps').value='';put('lg',{id:uid(),ex:exid,kg,reps:val('l_reps'),date:val('l_date')||today(),at:Date.now()});break}
   case 'logdel':del('lg',id);break;
   case 'exdel':if(arm(a,'ex'+id)){armed=null;S.lg.filter(l=>l.ex===id).forEach(l=>del('lg',l.id));del('ex',id);closeSheet()}break;
-  case 'evopen':openSheet('ev',id);break;
-  case 'evdone':{const e=S.ev.find(x=>x.id===id);if(e)put('ev',{...e,done:!e.done});break}
-  case 'evsave':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Adj címet az eseménynek.');return}e.dirty=true;put('ev',e);schedCal();calSel=e.date;calY=+e.date.slice(0,4);calM=+e.date.slice(5,7)-1;closeSheet();render();break}
-  case 'evdel':if(arm(a,'ev'+id)){armed=null;const ge=S.ev.find(x=>x.id===id);if(ge&&ge.gid){queueGDel(ge.gid);schedCal()}del('ev',id);closeSheet()}break;
+  case 'evopen':evOd=a.dataset.od||'';openSheet('ev',id);break;
+  case 'calv':openSheet('calv');break;
+  case 'evdone':{const e=S.ev.find(x=>x.id===id);if(!e)break;const od=a.dataset.od;if(isRecL(e)&&od){const st=new Set(e.dn||[]);st.has(od)?st.delete(od):st.add(od);put('ev',{...e,dn:[...st]})}else put('ev',{...e,done:!e.done});break}
+  case 'evsave':{const o=S.ev.find(x=>x.id===id);if(o&&o.ro){closeSheet();break}const f=evFromForm(id);if(!f.title){toast('Hiányzó cím','Adj címet az eseménynek.');return}
+   const scope=val('e_scope')||'all',od=evOd;
+   if(o&&od&&isRec(o)&&scope==='one'){if(o.grec)put('ev',{...f,rec:'none',until:'',dirty:true});else{put('ev',{...o,ex:[...new Set([...(o.ex||[]),od])],dirty:o.gid?true:!!o.dirty});put('ev',{...f,id:uid(),gid:'',gup:'',rec:'none',until:'',ex:[],gx:[],dn:[],dirty:true})}}
+   else if(o&&o.grec){queueOp({m:'PATCH',cal:o.cal,gid:o.grec,body:{summary:f.title,description:f.note||'',location:f.loc||'',colorId:f.col||null}});S.ev.filter(x=>x.grec===o.grec).forEach(x=>Object.assign(x,{title:f.title,note:f.note,loc:f.loc,col:f.col}));saveLocal()}
+   else{const n={...f,dirty:true};if(o&&od&&isRecL(o)){const len=n.edate?dn(n.edate)-dn(f.date):0;n.date=addDays(o.date,dn(f.date)-dn(od));if(len)n.edate=addDays(n.date,len)}
+    if(o&&o.gid&&o.cal&&n.cal&&o.cal!==n.cal){queueOp({m:'DELETE',cal:o.cal,gid:o.gid});n.gid='';n.gup=''}put('ev',n)}
+   schedCal();evOd='';calSel=f.date;calY=+f.date.slice(0,4);calM=+f.date.slice(5,7)-1;closeSheet();render();break}
+  case 'evdel':if(arm(a,'ev'+id)){armed=null;const o=S.ev.find(x=>x.id===id);if(!o||o.ro){closeSheet();break}const scope=val('e_scope')||'all',od=evOd;
+   if(od&&isRec(o)&&scope==='one'){if(o.grec){queueOp({m:'DELETE',cal:o.cal,gid:o.gid});del('ev',id)}else{put('ev',{...o,ex:[...new Set([...(o.ex||[]),od])],dirty:o.gid?true:!!o.dirty});schedCal()}}
+   else if(o.grec){queueOp({m:'DELETE',cal:o.cal,gid:o.grec});S.ev=S.ev.filter(x=>x.grec!==o.grec&&x.gid!==o.grec);saveLocal();render()}
+   else{if(o.gid)queueOp({m:'DELETE',cal:o.cal,gid:o.gid});del('ev',id)}
+   evOd='';closeSheet()}break;
+  case 'calconn':if(cOk())calSync();else connectCal();break;
+  case 'calsync':calSync();break;
   case 'calconn':if(cOk())calSync();else connectCal();break;
   case 'calsync':calSync();break;
   case 'ics':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Előbb adj címet.');return}saveIcs(e);break}
@@ -861,9 +977,9 @@ document.addEventListener('change',e=>{if(e.target.id==='e_time'){const en=$('#e
 document.addEventListener('input',e=>{if(['f_amt','g_target','g_saved','g_dep'].includes(e.target.id)){const n=e.target.value.replace(/[^\d]/g,'');e.target.value=n?nf.format(+n):''}});
 $('#scrim').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('#fab').addEventListener('click',()=>{if(tab==='per'){if(gOk())$('#picker').click();else if(gcid())connectDrive();else openSheet('set');return}if(tab==='fin'&&sub.fin==='goals'){openSheet('gl');return}if(tab==='gym')openSheet('exnew');else if(tab==='cal'){const h=sub.cal==='day'?(calSel===today()?Math.min(23,+bp().hour+1):9):null;openSheet('ev',h===null?{date:calSel}:{date:calSel,time:hm(h*60),end:hm(h*60+60)})}else openSheet('tx')});
-let cx0=null,cy0=0;const vc=$('#v-cal');vc.addEventListener('touchstart',e=>{if(sub.cal!=='day'||sheetSpec)return;cx0=e.touches[0].clientX;cy0=e.touches[0].clientY},{passive:true});
-vc.addEventListener('touchend',e=>{if(cx0===null)return;const dx=e.changedTouches[0].clientX-cx0,dy=e.changedTouches[0].clientY-cy0;cx0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){calSel=addDays(calSel,dx<0?1:-1);calY=+calSel.slice(0,4);calM=+calSel.slice(5,7)-1;render()}});
+$('#fab').addEventListener('click',()=>{if(tab==='per'){if(gOk())$('#picker').click();else if(gcid())connectDrive();else openSheet('set');return}if(tab==='fin'&&sub.fin==='goals'){openSheet('gl');return}if(tab==='gym')openSheet('exnew');else if(tab==='cal'){const h=(sub.cal==='day'||sub.cal==='week')?(calSel===today()?Math.min(23,+bp().hour+1):9):null;openSheet('ev',h===null?{date:calSel}:{date:calSel,time:hm(h*60),end:hm(h*60+60)})}else openSheet('tx')});
+let cx0=null,cy0=0;const vc=$('#v-cal');vc.addEventListener('touchstart',e=>{if((sub.cal!=='day'&&sub.cal!=='week')||sheetSpec)return;cx0=e.touches[0].clientX;cy0=e.touches[0].clientY},{passive:true});
+vc.addEventListener('touchend',e=>{if(cx0===null)return;const dx=e.changedTouches[0].clientX-cx0,dy=e.changedTouches[0].clientY-cy0;cx0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){calSel=addDays(calSel,(dx<0?1:-1)*(sub.cal==='week'?7:1));calScroll=true;calY=+calSel.slice(0,4);calM=+calSel.slice(5,7)-1;render()}});
 let sy0=null;$('#sheet').addEventListener('touchstart',e=>{sy0=$('#sheet').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 $('#sheet').addEventListener('touchend',e=>{if(sy0!==null&&e.changedTouches[0].clientY-sy0>110)closeSheet();sy0=null});
 
@@ -872,8 +988,8 @@ let tt;function toast(a,b){const el=$('#toast');el.innerHTML=`<span class="av">$
 function seen(){try{return JSON.parse(localStorage.getItem('mono.fired')||'{}')}catch(e){return{}}}
 function tick(){document.querySelectorAll('[data-clock]').forEach(c=>c.textContent='Budapest · '+nowHM());
  const now=Date.now(),f=seen();let ch=false;
- S.ev.forEach(e=>{if(e.done||e.rem==='none')return;const at=+bpToDate(e.date,e.time||'09:00')-(+e.rem)*6e4;const k=e.id+'@'+at;
-  if(now>=at&&now-at<6*36e5&&!f[k]){f[k]=1;ch=true;const body=`${e.time?e.time+' · ':''}${PRI[e.pri][0]}`;toast(e.title,body);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){}
+ occ(addDays(today(),-1),addDays(today(),2)).forEach(e=>{if(e.done||!e.rem||e.rem==='none'||e.date!==e.od)return;const at=+bpToDate(e.date,e.time||'09:00')-(+e.rem)*6e4;const k=e.id+'@'+at;
+  if(now>=at&&now-at<6*36e5&&!f[k]){f[k]=1;ch=true;const body=`${e.time?e.time+' · ':''}${(PRI[e.pri]||PRI.mid)[0]}${e.loc?' · '+e.loc:''}`;toast(e.title,body);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){}
    try{if('Notification' in window&&Notification.permission==='granted'){const o={body,tag:k,icon:'icon-192.png'};navigator.serviceWorker&&navigator.serviceWorker.controller?navigator.serviceWorker.ready.then(r=>r.showNotification(e.title,o)):new Notification(e.title,o)}}catch(x){}}});
  if(ch)try{localStorage.setItem('mono.fired',JSON.stringify(f))}catch(x){}}
 setInterval(tick,20000);
