@@ -670,6 +670,8 @@ const cOk=()=>!!cTok&&Date.now()<cExp;
 const cals=()=>{try{return JSON.parse(ls('mono.cals')||'[]')}catch(e){return[]}};
 const calById=id=>cals().find(c=>c.id===id);
 const rpCal=()=>{if(tab==='cal'||tab==='home')render();if(sheetSpec&&(sheetSpec.kind==='set'||sheetSpec.kind==='calv'))openSheet(sheetSpec.kind)};
+function calSwitch(){cTok=null;cExp=0;['mono.cok','mono.chint','mono.cals','mono.cacct','mono.gops','mono.csync','mono.chide'].forEach(lsDel);
+ S.ev=S.ev.filter(e=>!(e.gid&&String(e.id).startsWith('g_'))).map(e=>e.gid?{...e,gid:'',gup:'',cal:'',ccol:'',gx:[],grec:'',dirty:true}:e);saveLocal();render();connectCal()}
 async function connectCal(){try{const r=await gAuth('https://www.googleapis.com/auth/calendar','mono.chint','mono.cok');cTok=r.t;cExp=r.e;lsSet('mono.cok',1);
  toast('Google Naptár összekötve','Az összes naptárad szinkronizálódik.');await calSync()}
  catch(e){toast('Nem sikerült összekötni',e.message||String(e));rpCal()}}
@@ -704,8 +706,9 @@ async function calSync(){if(!cOk()||cSyncing)return;cSyncing=true;cErr='';rpCal(
  try{
   const cl=await cfetch(`${GAPI}/users/me/calendarList?maxResults=250`);
   if(cl&&cl.items){const L=cl.items.filter(c=>!c.deleted).map(c=>({id:c.id,name:c.summaryOverride||c.summary||c.id,bg:c.backgroundColor||'',p:!!c.primary,w:c.accessRole==='owner'||c.accessRole==='writer'}));
-   L.sort((x,y)=>(y.p-x.p)||(y.w-x.w)||x.name.localeCompare(y.name,'hu'));lsSet('mono.cals',JSON.stringify(L));const pr=L.find(c=>c.p);if(pr&&/@/.test(pr.id))lsSet('mono.chint',pr.id)}
+   L.sort((x,y)=>(y.p-x.p)||(y.w-x.w)||x.name.localeCompare(y.name,'hu'));lsSet('mono.cals',JSON.stringify(L));const pr=L.find(c=>c.p);if(pr)lsSet('mono.cacct',pr.id)}
   const CL=cals();const prim=(CL.find(c=>c.p)||{id:'primary'}).id;
+  if(CL.length)S.ev=S.ev.filter(e=>!e.gid||!e.cal||CL.some(c=>c.id===e.cal));
   let ops=gops();while(ops.length){const op=ops[0];await cfetch(`${CAPI(op.cal||prim)}/${encodeURIComponent(op.gid)}`,{method:op.m,body:op.body?JSON.stringify(op.body):undefined});ops=ops.slice(1);lsSet('mono.gops',JSON.stringify(ops))}
   for(const e of S.ev.filter(x=>(!x.gid||x.dirty)&&!x.ro)){if(!e.title||!/^\d{4}-\d\d-\d\d$/.test(e.date||''))continue;
    const cal=e.cal||prim;const body=localToG(e);
@@ -733,7 +736,7 @@ async function calSync(){if(!cOk()||cSyncing)return;cSyncing=true;cErr='';rpCal(
  finally{cSyncing=false;rpCal()}}
 function calBar(){if(!gcid())return'';const t=+ls('mono.csync');const nc=cals().length;
  const btn=`<button class="btn g s" data-act="calv">Naptárak</button>`;
- if(cOk())return `<div class="card gbar"><span class="gdot on"></span><span class="mid"><b>Google Naptár</b><span>${cSyncing?'Szinkronizálás…':cErr?esc(cErr):'Szinkronizálva'+(nc?' · '+nc+' naptár':'')+(t?' · '+esc(whenStr(t)):'')}</span></span>${btn}<button class="btn g s" data-act="calsync" aria-label="Frissítés">${I(P.subs)}</button></div>`;
+ if(cOk())return `<div class="card gbar"><span class="gdot on"></span><span class="mid"><b>Google Naptár</b><span>${cSyncing?'Szinkronizálás…':cErr?esc(cErr):'Szinkronizálva · '+esc(ls('mono.cacct')||'')+(nc>1?' · '+nc+' naptár':'')+(t?' · '+esc(whenStr(t)):'')}</span></span>${btn}<button class="btn g s" data-act="calsync" aria-label="Frissítés">${I(P.subs)}</button></div>`;
  return `<div class="card gbar"><span class="gdot"></span><span class="mid"><b>Google Naptár</b><span>${ls('mono.cok')?'A kapcsolat lejárt'+(t?' · utolsó szinkron: '+esc(whenStr(t)):''):'Nincs összekötve'}</span></span>${nc?btn:''}<button class="btn p s" data-act="calconn">${ls('mono.cok')?'Újracsatlakozás':'Összekötés'}</button></div>`}
 setInterval(()=>{if(cOk())calSync()},5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cOk())calSync()});
@@ -831,6 +834,7 @@ const SH={
   <div class="two"><button class="btn g" data-act="exp">${I(P.dl)}Mentés fájlba</button><button class="btn g" data-act="imp">${I(P.upl)}Visszatöltés</button></div>
   <div class="sh"><h2>Google Naptár</h2><span>${cOk()?'Csatlakoztatva':'Nincs csatlakoztatva'}</span></div>
   <button class="btn g" style="width:100%;margin-bottom:6px" data-act="calconn">${cOk()?'Szinkronizálás most':ls('mono.cok')?'Google Naptár újracsatlakozása':'Google Naptár összekötése'}</button>
+  ${ls('mono.cok')?`<button class="btn g" style="width:100%;margin-bottom:6px" data-act="calswitch">Másik Google-fiók${ls('mono.cacct')?' (most: '+esc(ls('mono.cacct'))+')':''}</button>`:''}
   <p class="note" style="margin:0 0 14px">Az appban felvett események bekerülnek a Google Naptáradba, a Google-ben lévők pedig itt is látszanak.</p>
   <div class="sh"><h2>Google Drive</h2><span>${gOk()?'Csatlakoztatva':'Nincs csatlakoztatva'}</span></div>
   <div class="f"><label for="g_cid">Google kulcs (OAuth Client ID)</label><input class="in" id="g_cid" value="${esc(gcid())}" placeholder="….apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -869,7 +873,7 @@ const SH={
   <div class="f"><label for="e_note">Leírás</label><textarea class="in" id="e_note" placeholder="Részletek…">${esc(e.note)}</textarea></div>
   ${ro?'':`<div class="acts">${id?`<button class="btn d" data-act="evdel" data-id="${esc(id)}" aria-label="Törlés">${I(P.trash)}</button>`:''}<button class="btn g" data-act="ics" data-id="${esc(id)}">${I(P.dl)}Telefonra</button><button class="btn p" data-act="evsave" data-id="${esc(id)}">Mentés</button></div>`}`},
  calv(){const CL=cals(),hid=hiddenCals();return `<h3>Naptárak</h3>${CL.length?`<div class="card" style="padding:2px 16px">${CL.map(c=>`<button class="calrow" data-calv="${esc(c.id)}"><i class="${hid.has(c.id)?'off':''}" style="background:${esc(c.bg||'#9a9da4')}">${hid.has(c.id)?'':I(P.check)}</i><span><b>${esc(c.name)}</b><small>${c.p?'Fő naptár':c.w?'Szerkeszthető':'Csak olvasható'}</small></span></button>`).join('')}</div>`:`<p class="empty">Kösd össze a Google Naptárat, és itt látod az összes naptáradat.</p>`}
-  <p class="note">Kapcsold ki azt a naptárat, amelyiket nem akarod látni, ugyanúgy, mint a Google Naptár oldalsávjában.</p>`},
+  ${ls('mono.cok')?`<button class="btn g" style="width:100%;margin-top:12px" data-act="calswitch">Másik Google-fiók</button>`:''}<p class="note">Kapcsold ki azt a naptárat, amelyiket nem akarod látni, ugyanúgy, mint a Google Naptár oldalsávjában.</p>`},
 };
 const sugH=m=>(SUG[m]||[]).map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join('');
 function refreshExd(){const box=$('#exd');if(!box)return;const e=S.ex.find(x=>x.id===sheetSpec.arg);if(!e){closeSheet();return}
@@ -947,8 +951,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
    evOd='';closeSheet()}break;
   case 'calconn':if(cOk())calSync();else connectCal();break;
   case 'calsync':calSync();break;
-  case 'calconn':if(cOk())calSync();else connectCal();break;
-  case 'calsync':calSync();break;
+  case 'calswitch':closeSheet();calSwitch();break;
   case 'ics':{const e=evFromForm(id);if(!e.title){toast('Hiányzó cím','Előbb adj címet.');return}saveIcs(e);break}
   case 'gl':openSheet('gl',id);break;
   case 'glnew':openSheet('gl');break;
